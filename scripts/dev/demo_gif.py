@@ -1,6 +1,6 @@
 """Side-by-side GIF: JEPA navigator vs. BFS baseline on one route leg.
 
-Output stays in runs/ (git-ignored: it contains game screenshots).
+Output stays in runs/ (git-ignored). It contains game imagery: do not publish it.
 
     uv run python scripts/demo_gif.py --start 0 --goal 12      # Pallet Town -> Viridian City
     uv run python scripts/demo_gif.py --start 12 --goal 0      # back south (ledges)

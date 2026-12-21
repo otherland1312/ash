@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below."
+title: "gb-nav-jepa: learned JEPA legs for an LLM agent in a Game Boy RPG"
+authors:
+  - name: "Moritz"
+license: MIT
+repository-code: "https://github.com/otherland1312/gb-nav-jepa"
+date-released: "2026-12-21"
+keywords:
+  - jepa
+  - world model
+  - topological memory
+  - llm agent

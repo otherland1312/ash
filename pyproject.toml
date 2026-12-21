@@ -1,9 +1,19 @@
 [project]
 name = "gb-nav-jepa"
 version = "0.1.0"
-description = "Claude + JEPA world-model navigator for a Game Boy RPG (research lab)"
+description = "Learned legs for an LLM agent: a small JEPA world model + topological memory let Claude navigate a Game Boy RPG from pixels (research lab)"
 readme = "README.md"
 requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Moritz" }]
+keywords = ["jepa", "world-model", "model-predictive-control", "topological-memory", "llm-agent", "claude", "game-boy", "pyboy"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = [
     "einops>=0.8.2",
     "imageio>=2.38.2",
@@ -11,11 +21,18 @@ dependencies = [
     "pillow>=13.0.0",
     "pyboy>=2.9.0",
     "scikit-learn>=1.9.1",
+    "scipy>=1.18",
     "torch>=2.7",
     "tqdm>=4.70.1",
     "transformers>=5.24.0",
 ]
 
+[project.optional-dependencies]
+# only for --brain claude (Messages API); --brain claude-code uses the `claude` CLI instead
+api = ["anthropic"]
+
+[project.urls]
+Repository = "https://github.com/otherland1312/gb-nav-jepa"
 
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]

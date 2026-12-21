@@ -145,7 +145,7 @@ def explore_novelty(gb: GameBoy, wm, steps: int, probe=None, known=None):
     return np.stack(frames), np.array(acts), np.array(fades)
 
 
-def explore_frontier(gb: GameBoy, steps: int):
+def explore_frontier(gb: GameBoy, steps: int, visit: bool = False):
     """PRIVILEGED stand-in for a human / Claude explorer: frontier coverage over RAM tiles
     (`nav.explore`). Only its frames and buttons are used; memory and legs stay pixels-only."""
     from gb_nav_jepa.nav import explore as frontier
@@ -168,7 +168,15 @@ def explore_frontier(gb: GameBoy, steps: int):
     gb.step = step
     try:
         # stay in Pewter (the map border makes a plain coverage walker swing back and forth)
-        frontier(gb, lambda m, x, y: y + (1000 if m != 2 else 0), lambda g: len(acts) >= steps, max_steps=steps * 3)
+        if visit:  # stand on every tile: unvisited Pewter tiles first (ties: nearest, BFS order)
+            seen = explore_frontier.pos
+            def score(m, x, y):  # Pewter is 40x36 tiles; screen tiles beyond its edge are other maps
+                if m != 2 or not (0 <= x < 40 and 0 <= y < 36):
+                    return 1000 + y
+                return 100 * ((m, x, y) in set(seen)) + y  # unvisited first, north first
+        else:
+            score = lambda m, x, y: y + (1000 if m != 2 else 0)  # noqa: E731
+        frontier(gb, score, lambda g: len(acts) >= steps, max_steps=steps * 3)
     finally:
         del gb.step
     return np.stack(frames), np.array(acts), np.array(fades)
@@ -198,7 +206,7 @@ def main():
     ap.add_argument("--steps", type=int, nargs="+", default=[0, 1000, 3000])
     ap.add_argument("--budget", type=int, default=300)
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--policy", default="random", choices=["random", "novelty", "frontier"],
+    ap.add_argument("--policy", default="random", choices=["random", "novelty", "frontier", "visit"],
                     help="frontier = privileged coverage explorer (stand-in for a human / Claude)")
     ap.add_argument("--out", default="runs/eval_explore")
     args = ap.parse_args()
@@ -211,8 +219,8 @@ def main():
         if n:
             if args.policy == "random":
                 fr, ac, fd = explore(gb, n, args.seed)
-            elif args.policy == "frontier":
-                fr, ac, fd = explore_frontier(gb, n)
+            elif args.policy in ("frontier", "visit"):
+                fr, ac, fd = explore_frontier(gb, n, visit=args.policy == "visit")
             else:
                 g = nav.mem.node_bld == -1
                 known = nav.mem.leaders[g, : nav.mem.latent(0).shape[0]].float()

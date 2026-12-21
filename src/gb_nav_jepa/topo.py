@@ -47,6 +47,9 @@ def leader_cluster(z: torch.Tensor, r: float, chunk: int = 4096) -> tuple[torch.
 MIN_CONTRAST = 40.0  # frame std below this = black or fading screen (warp); normal screens are >= ~60
 MIN_BRIGHT = 50.0  # frame mean below this = half-faded screen (normal screens: 0.1% below ~41)
 MAX_GAP = 6  # bridge at most this many such frames
+GOAL_NEAR_TILES = 2  # a walked tile this many steps from an unwalked goal tile can stand in for it
+LAT_CAP = 1.0  # cap on the latent part of the key distance (see TopoMemory.dist)
+GOAL_TRUST = 2.0  # plain key distance below which the goal's latent is trusted (capped mode)
 GOAL_UNKNOWN = 5.0  # goal screenshots farther than this from every node = goal not in memory
 # (looser than `unknown` for the current screen: a place screenshot was taken once, at a tile random
 # walks may have missed; its nearest nodes are still the right area, the local planner does the rest)
@@ -54,6 +57,45 @@ MAX_PRESS = 3  # a recorded edge pressed this often in one leg = a loop: drop it
 MAX_JUMP = 3  # a new 'here' may be at most this many hops closer to the goal than the last one
 STUCK = 3  # this many planner steps on the same tile: rule out the node we think we are at
 SAME_TILE = 1.0  # thumbnail L2 below this = still on the same tile (same tile <= 0.4, next tile >= 2.6)
+
+
+def shifted_thumb_dist(T: torch.Tensor, g: torch.Tensor, tiles: int = GOAL_NEAR_TILES):
+    """Thumbnail distance of each row of T [N, 360] to g [360] when the screens are shifted by up to
+    `tiles` whole tiles (1 tile = 2 thumbnail cells), compared on the overlap and scaled to full
+    size. Returns (best distance [N], its shift in tiles [N]). The shift 0 itself is left out."""
+    A, G = T.view(-1, 18, 20), g.view(18, 20)
+    best = torch.full((len(T),), float("inf"), device=T.device)
+    sh = torch.zeros(len(T), dtype=torch.long, device=T.device)
+    for dy in range(-tiles, tiles + 1):
+        for dx in range(-tiles, tiles + 1):
+            k = abs(dx) + abs(dy)
+            if k == 0 or k > tiles:
+                continue
+            y, x = 2 * dy, 2 * dx
+            a = A[:, max(y, 0): 18 + min(y, 0), max(x, 0): 20 + min(x, 0)]
+            b = G[max(-y, 0): 18 + min(-y, 0), max(-x, 0): 20 + min(-x, 0)]
+            d = (a - b).flatten(1).norm(dim=1) * (360 / b.numel()) ** 0.5
+            better = d < best
+            best, sh = torch.where(better, d, best), torch.where(better, torch.full_like(sh, k), sh)
+    return best, sh
+
+
+def goal_shift(h: torch.Tensor, g: torch.Tensor, tiles: int = GOAL_NEAR_TILES):
+    """Which whole-tile shift (|dy| + |dx| <= tiles) makes screen thumbnail h look like goal g.
+    Returns (distance scaled to full size, dy, dx): dy > 0 = the goal is dy tiles further down."""
+    A, G = h.view(18, 20), g.view(18, 20)
+    best = (float("inf"), 0, 0)
+    for dy in range(-tiles, tiles + 1):
+        for dx in range(-tiles, tiles + 1):
+            if abs(dx) + abs(dy) > tiles:
+                continue
+            y, x = 2 * dy, 2 * dx
+            a = A[max(y, 0): 18 + min(y, 0), max(x, 0): 20 + min(x, 0)]
+            b = G[max(-y, 0): 18 + min(-y, 0), max(-x, 0): 20 + min(-x, 0)]
+            d = float((a - b).norm()) * (360 / b.numel()) ** 0.5
+            if d < best[0]:
+                best = (d, dy, dx)
+    return best
 
 
 def thumb(frames) -> torch.Tensor:
@@ -92,6 +134,7 @@ class TopoMemory:
         self.edge_action = {}  # indoor edges: (u, v) -> button (recorded, else opposite of the way back)
         self.pix_w = 0.0  # > 0: keys are [z_w * latent, pix_w * thumbnail] (see key())
         self.z_w = 1.0  # < 1: the thumbnail dominates (the encoder is unstable on unseen screens)
+        self.eye_cfg, self.eye_w, self._eye, self.lat = None, 0.0, None, None  # V-JEPA 2 eye (see eye.py)
         self.out_action = {}  # outdoor edges: (u, v) -> recorded button (replay legs only)
         w = np.ones(len(edges))
         # reversed graph: dist[v] = shortest path from v to the goal
@@ -144,7 +187,8 @@ class TopoMemory:
 
     @classmethod
     def build_doors(cls, wm: WorldModel, data: str, probe: str, r: float = 1.0,
-                    max_eps: int | None = None, pix_w: float = 0.0, z_w: float = 1.0) -> "TopoMemory":
+                    max_eps: int | None = None, pix_w: float = 0.0, z_w: float = 1.0,
+                    eye=None, eye_w: float = 5.0) -> "TopoMemory":
         """Memory with door context, pixels only (RAM is used for the purity statistic only).
 
         Each episode is cut at fades (black / half-faded screens) into stretches; a stretch is indoors
@@ -159,6 +203,10 @@ class TopoMemory:
         f = meta["ram_fields"]
         im, ix, iy = f.index("map_id"), f.index("x"), f.index("y")
         clf = None
+        if eye is not None and eye.P is None:  # fit the eye's PCA on recorded frames
+            rng = np.random.default_rng(0)
+            sample = np.concatenate([np.load(p)["frames"][::8] for p in rng.choice(files, 150, replace=False)])
+            eye.fit(sample)
         eps = []  # per episode: z [T, D], actions, fade [T], indoor [T], gpos, keep
         for p in files:
             d = np.load(p)
@@ -170,12 +218,15 @@ class TopoMemory:
                 clf = load_indoor_probe(probe, z.shape[1], z.device)
             with torch.no_grad():
                 indoor = (clf(z).squeeze(1) < 0).cpu().numpy()
-            if pix_w:  # memory key = [z_w * JEPA latent, pix_w * thumbnail]
+            lat = z.cpu()  # JEPA latent: the local planner's sub-goal target
+            if eye is not None:  # memory key = [eye_w * V-JEPA 2 code, pix_w * thumbnail]
+                z = torch.cat([eye_w * eye.encode(fr).to(z.device), pix_w * thumb(fr).to(z.device)], 1)
+            elif pix_w:  # memory key = [z_w * JEPA latent, pix_w * thumbnail]
                 z = torch.cat([z_w * z, pix_w * thumb(fr).to(z.device)], 1)
             ram = d["ram"]
             gx, gy, ok = global_xy(ram[:, im], ram[:, ix], ram[:, iy])
             cut = d["fade"] if "fade" in d else np.zeros(len(d["actions"]), bool)  # door seen during step t
-            eps.append(dict(z=z, act=d["actions"], fade=fade, cut=cut, indoor=indoor, gpos=np.stack([gx, gy], 1),
+            eps.append(dict(z=z, lat=lat, act=d["actions"], fade=fade, cut=cut, indoor=indoor, gpos=np.stack([gx, gy], 1),
                             keep=ok))
         # stretches: runs of non-fade frames (runs of length 1 next to a fade are fade remnants)
         for e in eps:
@@ -320,20 +371,53 @@ class TopoMemory:
         mem.edge_action = edge_action
         mem.out_action = {k: c.most_common(1)[0][0] for k, c in out_act.items()}
         mem.pix_w, mem.z_w = pix_w, z_w
+        if eye is not None:
+            mem.eye_cfg, mem.eye_w, mem._eye = eye.cfg(), eye_w, eye
+            lat = torch.zeros(len(L), eps[0]["lat"].shape[1])
+            cnt = torch.zeros(len(L))
+            for (k, t), nd in node_of.items():
+                lat[nd] += eps[k]["lat"][t]
+                cnt[nd] += 1
+            mem.lat = (lat / cnt.clamp(min=1)[:, None]).to(L.device)
+            mem.info.update(eye="vjepa2", eye_w=eye_w)
         return mem
 
+    def eye(self):
+        if self.eye_cfg is not None and self._eye is None:
+            from .eye import VJepaEye
+
+            self._eye = VJepaEye(self.eye_cfg, device=str(self.leaders.device))
+        return self._eye
+
     def key(self, z: torch.Tensor, frame: np.ndarray) -> torch.Tensor:
-        """Memory key of one screen: the latent, plus the weighted thumbnail if the memory uses it."""
+        """Memory key of one screen: the latent, plus the weighted thumbnail if the memory uses it.
+        With an eye (V-JEPA 2) the latent is replaced by the eye's code."""
+        if self.eye_cfg is not None:
+            e = self.eye().encode(frame)[0].to(self.leaders.device, self.leaders.dtype)
+            return torch.cat([self.eye_w * e, self.pix_w * thumb(frame[None])[0].to(e.device, e.dtype)])
         if not self.pix_w:
             return z
         return torch.cat([self.z_w * z.to(self.leaders.dtype), self.pix_w * thumb(frame[None])[0].to(z.device)])
 
     def latent(self, j: int) -> torch.Tensor:
         """The JEPA part of node j's leader (what the local planner aims at)."""
+        if self.lat is not None:
+            return self.lat[j]
         return self.leaders[j, : self.leaders.shape[1] - (360 if self.pix_w else 0)] / self.z_w
 
+    def dist(self, A: torch.Tensor, z: torch.Tensor) -> torch.Tensor:
+        """Key distance from z to each row of A. With lat_cap, the latent part of the distance is
+        capped: on unseen screens the latent can jump far (heavy tail) while the thumbnail still
+        matches, so a matching thumbnail wins; below the cap the latent still ranks candidates."""
+        cap = getattr(self, "lat_cap", None)
+        if cap is None or not self.pix_w or self.eye_cfg is not None:
+            return (A - z).norm(dim=1)
+        diff = A - z
+        dl = diff[:, :-360].norm(dim=1).clamp(max=cap)
+        return torch.sqrt(dl**2 + diff[:, -360:].norm(dim=1) ** 2)
+
     def _masked_dist(self, z: torch.Tensor, mask) -> torch.Tensor:
-        d = (self.leaders - z).norm(dim=1)
+        d = self.dist(self.leaders, z)
         if mask is not None:
             d = torch.where(torch.as_tensor(mask, device=d.device), d, torch.full_like(d, float("inf")))
         return d
@@ -394,9 +478,20 @@ class TopoMemory:
         if probe is not None:
             with torch.no_grad():
                 indoor = (probe(z).squeeze(1) < 0).cpu().numpy()
-        if self.pix_w:
+            # inside/outside only changes at a door (fade): majority vote per fade-to-fade stretch,
+            # so single frames the unstable encoder misreads (heavy tail) are not dropped
+            cut = np.array([is_fade(f) for f in frames]) | np.concatenate([[False], fades])
+            seg = np.cumsum(cut)
+            for k in np.unique(seg):
+                sel = seg == k
+                indoor[sel] = indoor[sel].mean() > 0.5
+        lat = z
+        if self.eye_cfg is not None:
+            z = torch.cat([self.eye_w * self.eye().encode(frames).to(z.device), self.pix_w * thumb(frames).to(z.device)], 1)
+        elif self.pix_w:
             z = torch.cat([self.z_w * z, self.pix_w * thumb(frames).to(z.device)], 1)
         z = z.to(self.leaders.dtype)
+        new_lat = []
         n0 = len(self.leaders)
         glob = torch.as_tensor(self.node_bld == -1, device=self.leaders.device)
         new = []
@@ -405,21 +500,24 @@ class TopoMemory:
             if indoor[t] or is_fade(frames[t]):
                 ids.append(None)
                 continue
-            d = (self.leaders - z[t]).norm(dim=1)
+            d = self.dist(self.leaders, z[t])
             d = torch.where(glob, d, torch.full_like(d, float("inf")))
             best, idx = float(d.min()), int(d.argmin())
             if new:
-                dn = (torch.stack(new) - z[t]).norm(dim=1)
+                dn = self.dist(torch.stack(new), z[t])
                 if float(dn.min()) < best:
                     best, idx = float(dn.min()), n0 + int(dn.argmin())
             if best > r:
                 new.append(z[t])
+                new_lat.append(lat[t])
                 idx = n0 + len(new) - 1
             ids.append(idx)
         assert len(ids) == len(frames)
         if new:
             self.leaders = torch.cat([self.leaders, torch.stack(new)])
             self.node_bld = np.concatenate([self.node_bld, np.full(len(new), -1)])
+            if self.lat is not None:
+                self.lat = torch.cat([self.lat, torch.stack(new_lat).to(self.lat.device, self.lat.dtype)])
         n = len(self.leaders)
         old = self.rev.tocoo()
         src, dst = list(old.col), list(old.row)  # rev stores (dst, src)
@@ -429,6 +527,10 @@ class TopoMemory:
                 continue
             src.append(a), dst.append(b)
             self.out_action.setdefault((a, b), int(actions[t]))
+            # outdoor steps can be walked back (a one-way ledge fails once and the check drops it):
+            # one walk alone would give a chain that a single blocked press cuts in two
+            src.append(b), dst.append(a)
+            self.out_action.setdefault((b, a), OPPOSITE[int(actions[t])])
         e = np.unique(np.stack([src, dst], 1), axis=0)
         self.rev = coo_matrix((np.ones(len(e)), (e[:, 1], e[:, 0])), shape=(n, n)).tocsr()
         return n - n0
@@ -436,7 +538,8 @@ class TopoMemory:
     def save(self, path: str | Path):
         torch.save(dict(leaders=self.leaders.cpu(), rev=self.rev, info=self.info, node_bld=self.node_bld,
                         bld_doors=self.bld_doors, warp_action=self.warp_action, edge_action=self.edge_action,
-                        out_action=self.out_action, pix_w=self.pix_w, z_w=self.z_w), path)
+                        out_action=self.out_action, pix_w=self.pix_w, z_w=self.z_w, eye_cfg=self.eye_cfg,
+                        eye_w=self.eye_w, lat=None if self.lat is None else self.lat.cpu()), path)
 
     @classmethod
     def load(cls, path: str | Path, device=None) -> "TopoMemory":
@@ -452,6 +555,11 @@ class TopoMemory:
         self.out_action = blob.get("out_action", {})
         self.pix_w = blob.get("pix_w", 0.0)
         self.z_w = blob.get("z_w", 1.0)
+        cap = os.environ.get("GBNAV_LAT_CAP")  # "0" turns the cap off
+        cap = float(cap) if cap else blob.get("lat_cap", LAT_CAP)
+        self.lat_cap = cap if cap else None
+        self.eye_cfg, self.eye_w, self._eye = blob.get("eye_cfg"), blob.get("eye_w", 0.0), None
+        self.lat = blob["lat"].to(device) if blob.get("lat") is not None else None
         return self
 
 
@@ -576,10 +684,40 @@ class TopoPlanner:
             gk = self.mem.key(goal.z, goal.frame) if goal.frame is not None else goal.z
             if gk.shape[0] != self.mem.leaders.shape[1]:  # goal without a screen: latent part only
                 gk = torch.cat([gk, self.mem.leaders[:, gk.shape[0]:].mean(0)])
+            cap = getattr(self.mem, "lat_cap", None)
+            self.mem.lat_cap = None  # first the plain key distance
             self._goal_known = self.mem.nearest(gk, mask=gmask)[1] <= GOAL_UNKNOWN
             goals = self.mem.near_set(gk, mask=gmask)
             gd = self.mem._masked_dist(gk, gmask)[torch.as_tensor(goals, device=self.mem.leaders.device)]
             goals = goals[(gd <= gd.min() + 1.0).cpu().numpy()]  # far "nearest" nodes are other places
+            self.mem.lat_cap = cap
+            self._goal_near = False
+            # with the cap: if the goal's latent agrees with a node (plain distance small), keep the plain
+            # choice; only when it is far off everywhere (unseen screen, heavy tail) the thumbnail decides
+            if cap is not None and goal.frame is not None and float(gd.min()) > GOAL_TRUST:
+                # capped latent: the thumbnail decides; goal nodes must show the same tile as the best
+                pd = (self.mem.leaders[:, -360:] - gk[-360:]).norm(dim=1)
+                if gmask is not None:
+                    pd = torch.where(torch.as_tensor(gmask, device=pd.device), pd, torch.full_like(pd, float("inf")))
+                best = float(pd.min())
+                self._goal_known = best <= SAME_TILE * self.mem.pix_w
+                self._goal_near = False  # goal tile itself never walked: stand-in node + last steps by eye
+                gp = pd[torch.as_tensor(goals, device=pd.device)]
+                goals = goals[(gp <= best + SAME_TILE * self.mem.pix_w).cpu().numpy()]
+                if not len(goals):
+                    goals = np.array([int(pd.argmin())])
+                if not self._goal_known:
+                    # goal tile never walked: look for a walked tile a few steps away, i.e. a node whose
+                    # screen is the goal screen shifted by whole tiles; go there, the local planner
+                    # does the last steps
+                    sd, shift = shifted_thumb_dist(self.mem.leaders[:, -360:] / self.mem.pix_w, gk[-360:] / self.mem.pix_w)
+                    if gmask is not None:
+                        sd = torch.where(torch.as_tensor(gmask, device=sd.device), sd, torch.full_like(sd, float("inf")))
+                    near = torch.nonzero(sd <= SAME_TILE).flatten()
+                    if len(near):
+                        m = int(shift[near].min())  # the nearest tiles that match
+                        goals = near[shift[near] == m].cpu().numpy()
+                        self._goal_known = self._goal_near = True
             self._rev = self.mem.rev.copy()
             self._goals = goals
             self._dist = dijkstra(self._rev, indices=goals, min_only=True)  # dist to nearest goal node
@@ -616,7 +754,24 @@ class TopoPlanner:
             self._not_here.add(self._last_here)  # planned moves from that node keep hitting a wall
             self._still = 0
         self._replayed = None
+        if getattr(self, "_goal_near", False) and goal.frame is not None:
+            # last steps by eye (only for a goal tile that was never walked: on repetitive ground,
+            # e.g. Route 22, a screen 4 tiles off can look like the goal shifted by 2): the screen is the goal screen shifted by a tile or two, so the goal
+            # lies that way (pixels only; the latent of an unseen goal screen can be far off)
+            if getattr(self, "_goal_thumb_id", None) != id(goal):
+                self._goal_thumb, self._goal_thumb_id = thumb(goal.frame[None])[0].to(h.device), id(goal)
+            d, dy, dx = goal_shift(h, self._goal_thumb)
+            if d <= SAME_TILE and (dy or dx):
+                order = sorted([(abs(dy), 1 if dy > 0 else 0), (abs(dx), 3 if dx > 0 else 2)], reverse=True)
+                for n, b in order:
+                    if n and b not in self._blocked_here:
+                        self._last_here = None
+                        return MOVE_ACTIONS[b]
         cand = self.mem.near_set(z0, kmax=5, mask=mask)
+        if getattr(self.mem, "lat_cap", None) is not None and self.mem.pix_w:
+            # capped latent: neighbouring tiles are inside the radius too; keep the same tile only
+            pd = (self.mem.leaders[torch.as_tensor(cand, device=self.mem.leaders.device), -360:] - z0[-360:]).norm(dim=1)
+            cand = cand[(pd <= pd.min() + SAME_TILE * self.mem.pix_w).cpu().numpy()]
         if self._not_here:
             cand = np.array([c for c in cand if int(c) not in self._not_here], dtype=np.int64)
             if len(cand) == 0:
