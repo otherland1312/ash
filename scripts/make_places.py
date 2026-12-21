@@ -20,6 +20,7 @@ from eval_nav import run_leg  # noqa: E402
 
 from gb_nav_jepa.emu import GameBoy  # noqa: E402
 from gb_nav_jepa.planner import BfsNavigator, Goal, global_pos  # noqa: E402
+from gb_nav_jepa.topo import is_fade  # noqa: E402
 
 # name, description for Claude, start state, target global tile (None = the state's own position)
 PLACES = [
@@ -35,6 +36,18 @@ PLACES = [
     ("route_22_west", "Route 22, western part of the narrow lower corridor", "free_r22_west", None),
     ("route_22_north", "Route 22, upper part: the wide sandy path at the foot of the big cliff",
      "free_r22_mid", None),
+    # north of Viridian (needs the story flags of scripts/make_forest_states.py)
+    ("route_2_south", "Route 2, southern end, just north of Viridian City", "free_route_2_south", None),
+    ("viridian_forest_gate_door", "Route 2, in front of the gate building that leads into Viridian Forest "
+     "(press up to enter)", "free_route_2_south", (3, -63)),
+    ("viridian_forest_south", "Viridian Forest, just inside the southern entrance", "free_forest_south", None),
+    ("viridian_forest_east", "Viridian Forest, eastern part", "free_forest_6", None),
+    ("viridian_forest_middle", "Viridian Forest, middle", "free_forest_9", None),
+    ("viridian_forest_north_exit", "Viridian Forest, north-west corner in front of the exit (press up to "
+     "leave the forest)", "free_forest_exit", None),
+    ("route_2_north", "Route 2, northern part, just outside the Viridian Forest north gate", "free_route_2_north",
+     None),
+    ("pewter_city_south", "Pewter City, southern entrance", "free_pewter_south", None),
 ]
 
 
@@ -54,6 +67,13 @@ def main():
         p = global_pos(gb)
         assert p is not None and not gb.state().text_open, name
         gb.pyboy.tick(1, True, False)
+        for _ in range(300):  # a state saved during a door fade (black screen): wait until it is over
+            if not is_fade(gb.frame()):
+                break
+            gb.pyboy.tick(1, True, False)
+        assert not is_fade(gb.frame()), f"{name}: screen still faded"
+        gb.pyboy.tick(120, True, False)  # after a door the map is drawn row by row (half-black screen): let it finish
+        assert global_pos(gb) == p, f"{name}: moved while waiting"
         names.append(name), descs.append(desc), frames.append(gb.frame()), pos.append(p)
         states.append(np.frombuffer(gb.save(), np.uint8))
         print(f"{name:26s} {p}")

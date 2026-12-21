@@ -1,0 +1,275 @@
+{
+ "args": {
+  "rom": "roms/red.gb",
+  "task": "pokecenter",
+  "mode": "nav",
+  "legs": "jepa",
+  "ckpt": "runs/jepa_v5/latest.pt",
+  "brain": "claude-code",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "episodes": 5,
+  "max_calls": 40,
+  "max_buttons": 3000,
+  "max_cost": 50.0,
+  "out": "runs/m4_haiku",
+  "window": false,
+  "speed": 1
+ },
+ "episodes": [
+  {
+   "calls": 2,
+   "buttons": 87,
+   "claude_buttons": 1,
+   "nav_steps": 86,
+   "go_to": 1,
+   "go_to_arrived": 1,
+   "tokens": {
+    "input": 4,
+    "output": 490,
+    "cache_read": 1143,
+    "cache_write": 3231
+   },
+   "cost": 0.0006607049999999999,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_pokecenter_door",
+      "note": "Turn 1: Starting in Pallet Town outside the player's house. Navigating to the Viridian Pokemon Center door via Route 1. Next step after arrival: press up to enter the Pokemon Center."
+     },
+     "result": "arrived at viridian_pokecenter_door after 86 steps",
+     "buttons": 86,
+     "pos": [
+      13,
+      -10
+     ],
+     "map": 1
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "place": "viridian_pokecenter_door",
+      "note": "Turn 2: Arrived at Viridian Pokemon Center door (player is standing just below the door, the PokeCenter building is directly above). Pressing up to enter the building. Next: confirm inside the Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 87,
+     "pos": null,
+     "map": 41
+    },
+    {
+     "secs": 5.810368299484253
+    }
+   ]
+  },
+  {
+   "calls": 2,
+   "buttons": 87,
+   "claude_buttons": 1,
+   "nav_steps": 86,
+   "go_to": 1,
+   "go_to_arrived": 1,
+   "tokens": {
+    "input": 4,
+    "output": 508,
+    "cache_read": 2912,
+    "cache_write": 1473
+   },
+   "cost": 0.000467645,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_pokecenter_door",
+      "note": "Goal: walk from Pallet Town north through Route 1 to Viridian City and enter the Pokemon Center. Starting in Pallet Town outside the player's house. Navigating to the Pokemon Center door first; press up there to enter."
+     },
+     "result": "arrived at viridian_pokecenter_door after 86 steps",
+     "buttons": 86,
+     "pos": [
+      13,
+      -10
+     ],
+     "map": 1
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Arrived at the Viridian Pokemon Center door (the 'POKE' building with the red roof is directly above the player). Pressing up to enter. Goal: enter the Pokemon Center; task complete once inside."
+     },
+     "result": "pressed up",
+     "buttons": 87,
+     "pos": null,
+     "map": 41
+    },
+    {
+     "secs": 5.749795436859131
+    }
+   ]
+  },
+  {
+   "calls": 2,
+   "buttons": 87,
+   "claude_buttons": 1,
+   "nav_steps": 86,
+   "go_to": 1,
+   "go_to_arrived": 1,
+   "tokens": {
+    "input": 4,
+    "output": 571,
+    "cache_read": 2912,
+    "cache_write": 1486
+   },
+   "cost": 0.00050077,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_pokecenter_door",
+      "note": "Goal: walk from Pallet Town north via Route 1 to Viridian City and enter the Pokemon Center. Starting in Pallet Town outside the player's house. Step 1: navigate to the Viridian Pokecenter door. Next step after arriving: press up to enter the building."
+     },
+     "result": "arrived at viridian_pokecenter_door after 86 steps",
+     "buttons": 86,
+     "pos": [
+      13,
+      -10
+     ],
+     "map": 1
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "place": "viridian_pokecenter_door",
+      "note": "Goal: enter the Viridian City Pokemon Center (red roof). I'm standing directly below the Pokemon Center door, which is directly above me on screen. Pressing up to enter. Next: confirm I'm inside the Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 87,
+     "pos": null,
+     "map": 41
+    },
+    {
+     "secs": 6.001319408416748
+    }
+   ]
+  },
+  {
+   "calls": 2,
+   "buttons": 87,
+   "claude_buttons": 1,
+   "nav_steps": 86,
+   "go_to": 1,
+   "go_to_arrived": 1,
+   "tokens": {
+    "input": 4,
+    "output": 538,
+    "cache_read": 2912,
+    "cache_write": 1466
+   },
+   "cost": 0.00048176999999999996,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_pokecenter_door",
+      "note": "Turn 1: Starting in Pallet Town outside the player's house. Using the navigator to walk north through Route 1 to the Viridian Pokemon Center door. Next step after arriving: press up to enter the Center."
+     },
+     "result": "arrived at viridian_pokecenter_door after 86 steps",
+     "buttons": 86,
+     "pos": [
+      13,
+      -10
+     ],
+     "map": 1
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Arrived at viridian_pokecenter_door; player is standing directly below the Pokemon Center door. Pressing up to enter. If no transition, press up again or check for text boxes (press a to advance).",
+      "place": "viridian_pokecenter_door"
+     },
+     "result": "pressed up",
+     "buttons": 87,
+     "pos": null,
+     "map": 41
+    },
+    {
+     "secs": 6.053325653076172
+    }
+   ]
+  },
+  {
+   "calls": 2,
+   "buttons": 87,
+   "claude_buttons": 1,
+   "nav_steps": 86,
+   "go_to": 1,
+   "go_to_arrived": 1,
+   "tokens": {
+    "input": 4,
+    "output": 514,
+    "cache_read": 2912,
+    "cache_write": 1462
+   },
+   "cost": 0.00046927,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_pokecenter_door",
+      "note": "Goal: reach Viridian City Pokemon Center (red roof). Starting in Pallet Town, first walking to the spot in front of the Viridian Pokecenter door. Once there, next step is to press up to enter."
+     },
+     "result": "arrived at viridian_pokecenter_door after 86 steps",
+     "buttons": 86,
+     "pos": [
+      13,
+      -10
+     ],
+     "map": 1
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Standing in front of the Viridian Pokemon Center door (player sprite directly below the door). Pressing up to enter the building. Next: walk inside to heal/finish the task.",
+      "place": "viridian_pokecenter_door"
+     },
+     "result": "pressed up",
+     "buttons": 87,
+     "pos": null,
+     "map": 41
+    },
+    {
+     "secs": 5.926497220993042
+    }
+   ]
+  }
+ ]
+}

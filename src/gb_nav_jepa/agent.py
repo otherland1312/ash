@@ -26,6 +26,7 @@ from .emu import GameBoy
 from .planner import Goal, global_pos
 
 REPEL = 0xD0DB
+IN_BATTLE = 0xD057  # wIsInBattle: harness stop signal for the legs (like the arrival check), never shown
 BUTTONS = ["up", "down", "left", "right", "a", "b", "start"]
 
 # $ per 1M tokens: input, output (cache writes 1.25x input, cache reads 0.1x input)
@@ -53,16 +54,58 @@ class Places:
         i = self.names.index(name)
         return Goal(self.frames[i], int(self.pos[i][0]), int(self.pos[i][1]))
 
+    def copy(self) -> "Places":
+        return Places(list(self.names), list(self.descs), self.frames.copy(), self.pos.copy())
 
-def screenshot_png(gb: GameBoy, scale: int = 3) -> str:
+    def add(self, name: str, desc: str, frame: np.ndarray, pos: tuple[int, int]) -> None:
+        if name in self.names:  # overwrite
+            i = self.names.index(name)
+            self.descs[i], self.frames[i], self.pos[i] = desc, frame, pos
+            return
+        self.names.append(name)
+        self.descs.append(desc)
+        self.frames = np.concatenate([self.frames, frame[None]])
+        self.pos = np.concatenate([self.pos, np.array([pos], self.pos.dtype)])
+
+
+# The screen is 10 x 9 map tiles of 16 x 16 px; the player always stands on tile (col 4, row 4).
+GRID_COLS, GRID_ROWS, PLAYER_CELL = 10, 9, (4, 4)
+
+
+def screenshot_png(gb: GameBoy, scale: int = 3, grid: bool = False) -> str:
     rgb = gb.frame_rgb()
     img = Image.fromarray(np.repeat(np.repeat(rgb, scale, 0), scale, 1))
+    if grid:
+        img = _grid(img, scale)
     buf = io.BytesIO()
     img.save(buf, format="PNG")
     return base64.standard_b64encode(buf.getvalue()).decode()
 
 
-def tools_for(mode: str, places: Places | None) -> list[dict]:
+def _grid(img: Image.Image, scale: int) -> Image.Image:
+    """Thin tile grid + column numbers on top and row numbers on the left, in a margin."""
+    from PIL import ImageDraw, ImageFont
+
+    c, m = 16 * scale, 14 * scale // 3 + 10
+    out = Image.new("RGB", (img.width + m, img.height + m), (255, 255, 255))
+    out.paste(img, (m, m))
+    d = ImageDraw.Draw(out, "RGBA")
+    try:
+        font = ImageFont.load_default(size=16)
+    except TypeError:
+        font = ImageFont.load_default()
+    for i in range(GRID_COLS + 1):
+        d.line([(m + i * c, m), (m + i * c, out.height)], fill=(255, 0, 0, 90), width=1)
+    for j in range(GRID_ROWS + 1):
+        d.line([(m, m + j * c), (out.width, m + j * c)], fill=(255, 0, 0, 90), width=1)
+    for i in range(GRID_COLS):
+        d.text((m + i * c + c // 2 - 4, 2), str(i), fill=(200, 0, 0), font=font)
+    for j in range(GRID_ROWS):
+        d.text((4, m + j * c + c // 2 - 8), str(j), fill=(200, 0, 0), font=font)
+    return out
+
+
+def tools_for(mode: str, places: Places | None, pointing: bool = False) -> list[dict]:
     note = {"type": "string", "description": "Short note to your future self: plan, progress, what failed."}
     tools = [{
         "name": "press",
@@ -95,6 +138,36 @@ def tools_for(mode: str, places: Places | None) -> list[dict]:
             },
             "strict": True,
         })
+        if pointing:
+            tools.append({
+                "name": "walk_to",
+                "description": "Walk to a tile you can see on the current screen. The screenshot has a red grid: "
+                               "columns 0-9 (numbers on top), rows 0-8 (numbers on the left). You stand on "
+                               "column 4, row 4. A navigator walks there (around obstacles). Pointing at a door "
+                               "tile walks into the door.",
+                "input_schema": {
+                    "type": "object",
+                    "properties": {"col": {"type": "integer", "minimum": 0, "maximum": GRID_COLS - 1},
+                                   "row": {"type": "integer", "minimum": 0, "maximum": GRID_ROWS - 1},
+                                   "note": note},
+                    "required": ["col", "row", "note"],
+                    "additionalProperties": False,
+                },
+                "strict": True,
+            })
+            tools.append({
+                "name": "remember_place",
+                "description": "Save the spot where you stand now (outdoors only) as a named place, so go_to "
+                               "can bring you back here later. Use it for useful spots, e.g. in front of a "
+                               "door you found. Name: lowercase_with_underscores.",
+                "input_schema": {
+                    "type": "object",
+                    "properties": {"name": {"type": "string"}, "description": {"type": "string"}, "note": note},
+                    "required": ["name", "description", "note"],
+                    "additionalProperties": False,
+                },
+                "strict": True,
+            })
     return tools
 
 
@@ -165,6 +238,24 @@ TASKS = {
         "states/free_pallet_town.state",
         lambda gb: gb.state().map_id == 0x2A,
     ),
+    # PokeBench S2 (github.com/Biabuyan/pokebench, scenarios/s2_viridian_pokecenter.yaml): same start
+    # area (Route 1 just north of Pallet Town), same objective text and success (map 0x29).
+    # Their leaderboard runs: 100 turns, screenshot + press_buttons only, wild battles on (use --no_repel).
+    "s2": Task(
+        "s2",
+        "Travel north through Route 1 into Viridian City, then enter the Pokemon Center (the building with "
+        "the red roof) to reach the healing counter. Entering the Pokemon Center completes the task.",
+        "states/free_route_1_south.state",
+        lambda gb: gb.state().map_id == 0x29,
+    ),
+    # Next area (option A): Viridian -> Route 2 -> Viridian Forest (maze) -> Pewter City.
+    "forest": Task(
+        "forest",
+        "Go north out of Viridian City onto Route 2, go through Viridian Forest (enter it through the gate "
+        "building; the forest is a maze) and reach Pewter City.",
+        "states/story_viridian_north.state",
+        lambda gb: gb.state().map_id == 0x02,
+    ),
     # Route 22 round trip: the way out needs the 1-tile gap (south -> north), the way back is
     # easiest over the ledges (north -> south), which the BFS legs treat as walls.
     "r22": Task(
@@ -197,6 +288,9 @@ class Episode:
     nav_steps: int = 0
     go_to: int = 0
     go_to_arrived: int = 0
+    walk_to: int = 0
+    walk_to_arrived: int = 0
+    remembered: list = field(default_factory=list)
     tokens: dict = field(default_factory=lambda: dict(input=0, output=0, cache_read=0, cache_write=0))
     cost: float = 0.0
     success: bool = False
@@ -205,11 +299,15 @@ class Episode:
 
 class Harness:
     def __init__(self, gb: GameBoy, task: Task, mode: str, legs=None, places: Places | None = None,
-                 nav_budget: int = 150, repel: bool = True):
+                 nav_budget: int = 150, repel: bool = True, pointing: bool = False, walk_budget: int = 40):
+        """pointing: also offer walk_to (grid on the screenshot) and remember_place (mode nav only).
+        `places` is changed in place by remember_place; pass a copy to keep episodes independent."""
         assert mode in ("minimal", "nav")
         self.gb, self.task, self.mode, self.legs, self.places = gb, task, mode, legs, places
-        self.nav_budget, self.repel = nav_budget, repel
-        self.tools = tools_for(mode, places)
+        self.nav_budget, self.repel, self.walk_budget = nav_budget, repel, walk_budget
+        self.pointing = pointing and mode == "nav"
+        self.tools = tools_for(mode, places, self.pointing)
+        self._local = None  # local probe planner for walk_to with JEPA legs
         self.ep = Episode()
         self.note = ""
         self.history: list[str] = []
@@ -219,6 +317,8 @@ class Harness:
             self.gb.pyboy.memory[REPEL] = 0xFF
         self.gb.step(b)
         self.ep.buttons += 1
+        if hasattr(self.legs, "observe"):  # door context: the legs see every frame, also Claude's presses
+            self.legs.observe(self.gb.frame(), self.gb.last_fade)
 
     def press(self, buttons: list[str]) -> str:
         for b in buttons[:10]:
@@ -238,6 +338,8 @@ class Harness:
             if p == (goal.gx, goal.gy):
                 self.ep.go_to_arrived += 1
                 return f"arrived at {place} after {t} steps"
+            if self.gb.pyboy.memory[IN_BATTLE]:
+                return f"a battle started after {t} steps; handle it with press, then go_to again"
             if self.gb.state().text_open:
                 self._step("b")
             else:
@@ -245,7 +347,70 @@ class Harness:
             self.ep.nav_steps += 1
             if self.task.done(self.gb):
                 return f"stopped after {t + 1} steps (task goal reached)"
+            if getattr(self.legs, "no_path", 0) >= 3:  # the legs' own memory, not RAM
+                return (f"stopped after {t + 1} steps: the navigator knows no path from here to {place} "
+                        f"(probably another area; go through the door or gate first, then go_to again)")
         return f"did not arrive at {place} within {self.nav_budget} steps; stopped"
+
+    def walk_to(self, col: int, row: int) -> str:
+        """Walk to a tile on the current screen (grid cell). Scored arrival: RAM position == that tile.
+
+        BFS legs (privileged anyway): BFS to RAM position + offset. JEPA legs: pixel-only
+        PointWalker (dead reckoning from screen scrolls + probe-cost MPC)."""
+        dx, dy = col - PLAYER_CELL[0], row - PLAYER_CELL[1]
+        if dx == 0 and dy == 0:
+            return "you already stand there"
+        p = global_pos(self.gb)
+        if p is None:
+            return "walk_to works outdoors only; use press here"
+        true = (p[0] + dx, p[1] + dy)
+        walker = None
+        if hasattr(self.legs, "wm"):
+            if self._local is None:
+                from .planner import PointWalker
+                self._local = PointWalker(self.legs.wm, topo=self.legs if hasattr(self.legs, "mem") else None)
+            walker = self._local
+            walker.start(dx, dy)
+        else:
+            self.legs.reset()
+            goal = Goal(None, *true)
+        self.ep.walk_to += 1
+        map0 = self.gb.state().map_id
+        for t in range(self.walk_budget):
+            if global_pos(self.gb) == true:
+                self.ep.walk_to_arrived += 1
+                return f"arrived at col {col}, row {row} after {t} steps"
+            if self.gb.pyboy.memory[IN_BATTLE]:
+                return f"a battle started after {t} steps; handle it with press"
+            if self.gb.state().text_open:
+                if walker:
+                    walker.observe(self.gb.frame())
+                    walker.prev = None
+                self._step("b")
+            elif walker:
+                if walker.arrived():  # the walker thinks it is there, but it is not (scoring says no)
+                    return f"the navigator stopped after {t} steps, thinking it arrived; check the screen"
+                self._step(walker.act(self.gb))
+            else:
+                self._step(self.legs.act(self.gb, goal))
+            self.ep.nav_steps += 1
+            if self.task.done(self.gb):
+                return f"stopped after {t + 1} steps (task goal reached)"
+            if self.gb.state().map_id != map0:
+                self.ep.walk_to_arrived += 1  # walked through a door / onto the next map
+                return f"entered a new area after {t + 1} steps"
+        return f"did not arrive at col {col}, row {row} within {self.walk_budget} steps; stopped"
+
+    def remember_place(self, name: str, desc: str) -> str:
+        import re
+        name = re.sub(r"[^a-z0-9_]", "_", name.lower()).strip("_")[:40] or "place"
+        p = global_pos(self.gb)
+        if p is None:
+            return "remember_place works outdoors only"
+        self.places.add(name, desc[:200], self.gb.frame(), p)
+        self.tools = tools_for(self.mode, self.places, self.pointing)
+        self.ep.remembered.append(name)
+        return f"remembered '{name}'; go_to can now bring you here"
 
     def observation(self) -> list[dict]:
         log = "\n".join(self.history[-20:]) or "(nothing yet)"
@@ -253,7 +418,7 @@ class Harness:
                 f"Your last note: {self.note or '(none)'}\n\nCurrent screen:")
         return [{"type": "text", "text": text},
                 {"type": "image", "source": {"type": "base64", "media_type": "image/png",
-                                             "data": screenshot_png(self.gb)}}]
+                                             "data": screenshot_png(self.gb, grid=self.pointing)}}]
 
     def execute(self, name: str, inp: dict) -> str:
         self.note = inp.get("note", self.note)
@@ -261,13 +426,21 @@ class Harness:
             return self.press([b for b in inp.get("buttons", []) if b in BUTTONS] or ["b"])
         if name == "go_to" and self.mode == "nav" and inp.get("place") in self.places.names:
             return self.go_to(inp["place"])
+        if name == "walk_to" and self.pointing and "col" in inp and "row" in inp:
+            return self.walk_to(int(inp["col"]), int(inp["row"]))
+        if name == "remember_place" and self.pointing and inp.get("name"):
+            return self.remember_place(inp["name"], inp.get("description", ""))
         return f"unknown tool or place: {name} {inp}"
 
     def run(self, brain, max_calls: int = 100, max_buttons: int = 3000, verbose: bool = True) -> Episode:
         if self.task.reset:
             self.task.reset()
         self.gb.load(open(self.task.start_state, "rb").read())
+        if not self.repel:
+            self.gb.pyboy.memory[REPEL] = 0  # the start states were saved with a repel active
         self.gb.pyboy.tick(1, True, False)
+        if hasattr(self.legs, "forget"):
+            self.legs.forget()
         t0 = time.time()
         while self.ep.calls < max_calls and self.ep.buttons < max_buttons:
             name, inp, usage = brain.decide(SYSTEM, self.tools, self.observation())
@@ -282,7 +455,7 @@ class Harness:
             self.ep.log.append(entry)
             self.history.append(f"{self.ep.calls}. {name}({json.dumps({k: v for k, v in (inp or {}).items() if k != 'note'})}) -> {result}")
             if verbose:
-                print(f"[{self.ep.calls:3d}] {name} {inp.get('buttons') or inp.get('place') if inp else ''} -> "
+                print(f"[{self.ep.calls:3d}] {name} {(inp.get('buttons') or inp.get('place') or ((inp.get('col'), inp.get('row')) if 'col' in inp else inp.get('name'))) if inp else ''} -> "
                       f"{result} | pos {pos} | ${self.ep.cost:.3f}", flush=True)
             if self.task.done(self.gb):
                 self.ep.success = True
@@ -365,6 +538,12 @@ class ClaudeCodeBrain:
         go = next((t for t in tools if t["name"] == "go_to"), None)
         if go:
             props["place"] = {"type": "string", "enum": go["input_schema"]["properties"]["place"]["enum"]}
+        if "walk_to" in names:
+            props["col"] = {"type": "integer", "minimum": 0, "maximum": GRID_COLS - 1}
+            props["row"] = {"type": "integer", "minimum": 0, "maximum": GRID_ROWS - 1}
+        if "remember_place" in names:
+            props["name"] = {"type": "string"}
+            props["description"] = {"type": "string"}
         return {"type": "object", "properties": props, "required": ["action", "note"]}
 
     @staticmethod

@@ -75,15 +75,25 @@ def make_navs(names: list[str], ckpt: str, horizon: int, topo: str | None = None
     wm = None
     navs = []
     for n in names:
-        if n.startswith("topo-k"):  # topo-k<hops>+<local jepa spec>
+        if n.split("-k")[0] in ("topo", "topod", "topodr"):  # topo[d[r]]-k<hops>+<local jepa spec>
             from gb_nav_jepa.topo import TopoMemory, TopoPlanner
 
             head, local = n.split("+", 1)
             loc = make_navs([local], ckpt, horizon)[0]
-            mem = TopoMemory.load(topo or ckpt.replace("latest.pt", "topo_r1.pt"))
-            navs.append(TopoPlanner(loc.wm, mem, loc, lookahead=int(head[6:])))
+            doors = head.startswith("topod")  # door-context memory (TopoMemory.build_doors)
+            replay = head.startswith("topodr")  # + replay recorded buttons outdoors too
+            mem = TopoMemory.load(topo or ckpt.replace("latest.pt", "topo_r1_doors.pt" if doors else "topo_r1.pt"))
+            pos = head.endswith("p")  # topo-k5p: sub-goals as probe positions instead of latents
+            k = int(head.split("-k")[1].rstrip("p"))
+            navs.append(TopoPlanner(loc.wm, mem, loc, lookahead=k, pos_subgoals=pos,
+                                    indoor_probe=ckpt.replace("latest.pt", "indoor_probe.pt") if doors else None,
+                                    replay=replay))
             continue
-        if n == "bfs":
+        if n == "oracle":
+            from gb_nav_jepa.planner import OracleNavigator
+
+            navs.append(OracleNavigator())
+        elif n == "bfs":
             navs.append(BfsNavigator())
         elif n == "random":
             navs.append(RandomNavigator())
@@ -141,6 +151,8 @@ def main():
             if d < 3:
                 continue
             if geo is not None:
+                if geo[a, b] < 0:  # not connected over outdoor tiles (e.g. only through a gate building)
+                    continue
                 d = int(geo[a, b])  # group by walking distance
             legs.append(("short" if d < 10 else "mid" if d < 25 else "long", int(a), int(b)))
         args.chain = False
@@ -204,13 +216,13 @@ def main():
 def summarize(name, rows, chain, groups=("north", "south")):
     def stats(rs):
         ok = [r for r in rs if r["success"]]
-        sr = len(ok) / len(rs)
+        sr = len(ok) / len(rs) if rs else float("nan")
         steps = np.mean([r["steps"] / max(r["dist"], 1) for r in ok]) if ok else float("nan")
         return sr, steps
 
     def spl(rs):  # success weighted by (shortest walking distance / steps taken)
         vals = [(r["success"] * (r.get("geo") or 0) / max(r["steps"], r.get("geo") or 1)) for r in rs]
-        return float(np.mean(vals)) if all(r.get("geo") is not None for r in rs) else float("nan")
+        return float(np.mean(vals)) if rs and all(r.get("geo") is not None for r in rs) else float("nan")
 
     line = f"{name:22s}"
     for d in (*groups, None):

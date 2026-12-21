@@ -287,6 +287,280 @@ So the learned legs beat BFS here on efficiency (9x fewer buttons, 3x fewer Clau
 success: Claude repairs a weak navigator, and a goal that is one or two screens away is easy for
 Claude alone. Legs decide success on long trips over many screens (the Pallet -> Viridian tasks).
 
+### Milestone 4b: a small model (Haiku 5.5) and a pointing tool (2026-11-23)
+
+Same harness and tasks, Claude Haiku 5.5 (`runs/m4_haiku`; JEPA legs = v5 on the CPU):
+
+| Task | alone | + BFS legs | + JEPA v5 legs |
+|------|-------|-----------|----------------|
+| pokecenter | 2/5 (120 calls, $0.072) | 5/5 (2 calls, $0.0005) | 5/5 (2 calls, $0.0005) |
+| r22 | 0/5 (150 calls) | 5/5 (3 calls) | 5/5 (3 calls) |
+| school | 0/5 (150 calls) | 2/5 | 1/5 |
+
+Tasks whose target is a named place: with legs 20/20, alone 2/10 (Fisher p = 8e-6). Sonnet 5.5 on
+the same: with legs 20/20, alone 4/10. The legs make the smallest model as reliable as the larger
+one on these trips, at about 1/14 of Sonnet's cost per episode.
+
+`school` is different: the target is not a named place, and Haiku fails at recognising it, not at
+walking. Two houses fit the task text ("north-west of the Poke Mart"): the school (map 0x2B, door
+near (11, -23)) and the nickname house (0x2C, door near (10, -27)). Haiku entered 0x2C three times
+and wrote "Task complete: ... chalkboard at the top, desks" (it is a dining table). The task text is
+ambiguous (our mistake); it is kept unchanged so the Sonnet runs (5/5 with legs) stay comparable.
+
+**Pointing tool** (`--pointing`, `runs/m4_point`): the screenshot gets a red tile grid (columns
+0-9, rows 0-8, player at (4, 4)) and Claude gets `walk_to(col, row)` and `remember_place(name)`.
+
+- BFS legs walk to RAM position + offset. JEPA legs use a pixel-only `PointWalker`
+  (`planner.py`): dead reckoning from screen scrolls (a step scrolls the screen by 16 px; compare
+  0/1/2-tile shifts, never "no change" alone, because repeating textures look unchanged), the map
+  memory while > 3 tiles away, and direct steps along the known remaining offset for the last 3
+  tiles (the probe-cost MPC dithers within 1-2 tiles of a target: the learned position is not
+  precise to a tile).
+- Scripted check, 48 random visible targets on 8 screens: BFS 48/48 (4.7 steps), PointWalker
+  46/48 (5.6 steps). Intermediate versions: probe target only 40/48 (start estimate off by one tile
+  in 18/48), + memory 40/48, + dead reckoning 38/48, + final approach 46/48.
+- Haiku on `school` with pointing: JEPA 1/5, BFS 0/5, JEPA with places kept across episodes 3/5;
+  together 4/15 vs 3/10 without pointing (p = 1.0). `walk_to` arrived in most calls; the failures
+  are the wrong house and false "task complete" claims. `remember_place` was called twice, both
+  times inside a building (refused: outdoors only), so the keep-places run tested nothing extra.
+
+Finding: for a small model the bottleneck on these tasks is recognising and judging (which house,
+am I done), not moving.
+
+**PokeBench S2 comparison** (`--task s2 --no_repel`, `runs/m4_s2`). PokeBench
+(github.com/Biabuyan/pokebench) S2: start on Route 1 just north of Pallet Town, enter the Viridian
+Pokemon Center; their leaderboard: 100 turns, screenshot + press_buttons only, Haiku (version not
+stated) 0/3, Sonnet 4.6 0/3, Gemini 3.5 Flash 2/3. Our version: same objective text and success
+(map 0x29), 100 decisions, wild battles on (the start states had a repel active; `--no_repel` now
+clears it), the legs stop when a battle starts (RAM wIsInBattle, a stop signal like the arrival
+check) and Claude fights with `press`.
+
+| Haiku 5.5 | Success | Decisions (mean) | $ per episode |
+|-----------|---------|------------------|---------------|
+| alone | 0/5 | 100 | 0.035 |
+| + JEPA v5 legs + pointing | 5/5 | 53 | 0.020 |
+
+Alone: 3 runs end inside a battle with a wild Pidgey (pressing "a" for dozens of turns), 2 never
+find the way north on Route 1. With legs: 7-20 battle stops per run; most decisions are battle
+handling, including `go_to` calls during a battle that return at once. Differences to PokeBench:
+our Squirtle is level 8 (theirs: the starter, probably level 5), our log is 20 actions + a note
+(theirs: 10 turns), and our start is a few tiles further north.
+
+### New area by recording + retraining: Route 2 and Viridian Forest (2026-11-24)
+
+`scripts/make_forest_states.py` sets the story flags that open the road north of Viridian, walks
+Route 2 -> gate -> forest -> gate -> Pewter with the BFS baseline and a frontier explorer
+(setup only), and saves start states every 20 new tiles (forest: 290 tiles, 14 states).
+`data/nav_v5` = nav_v4 + 1,200 random episodes from these states (forest 92k frames, Route 2 30k,
+Pewter 11k, gates 12.5k). `runs/jepa_v6`: same recipe, 20 epochs. Its position probe is worse
+than v5 (0.78 vs 0.29 tiles on the validation set, which now includes the forest: many forest
+screens look the same).
+
+| Navigator (geodesic budget) | Forest, 150 pairs | Route 2, 100 pairs | Known terrain, 300 pairs |
+|---|---|---|---|
+| BFS baseline | 25% (SPL 0.23) | 61% (0.60) | |
+| v5 topo (forest never seen) | 1% (0.01) | 12% (0.10) | 97% (0.87) |
+| v6 JEPA without memory | 26% (0.22) | 38% (0.32) | |
+| v6 topo + JEPA | **36% (0.32)** | 38% (0.31) | 93% (0.83) |
+
+The new area is learned from 1,200 random episodes: 1% -> 36% in the forest, better than the
+screen-only BFS baseline (the forest is a maze; BFS sees only one screen). On Route 2 BFS is
+better (open terrain). Long pairs on Route 2 cross a gate building: 0% for all navigators.
+Cost: a small drop on known terrain (97% -> 93%).
+
+**A changed world: the old man's road.** With v6 legs, Claude's `go_to` from Viridian north to
+Route 2 failed 12/12. Imagining "up" at (9,-24), v5 and v6 both stopped at y ~ -27: in the v4
+recordings the old man lies across this road (blocked); after the story flags he is gone and the
+road is open. Fix in the spirit of option A: `scripts/make_road_states.py` (4 states on the open
+road) + 400 episodes, fine-tune v6 for 5 epochs (`train_jepa.py --init`, lr 3e-4) -> `runs/jepa_v7`
+(probe 0.63 tiles). v7 imagines "up" past -27.
+
+The legs then still turned back one tile before Route 2, at a sign: the novelty term (a penalty for
+predicted screens close to screens already seen in this leg, summed over all of them) was 5.6-7.6,
+the goal-distance differences between the moves only 0.3-1.5. On a road where all screens look
+alike, every move looks "visited". Two changes: a bump (press that leaves the screen unchanged) no
+longer counts as a second visit, and a smaller novelty weight. Same pairs as above, v7:
+
+| topo + JEPA v7 | Forest | Route 2 | Known terrain |
+|---|---|---|---|
+| novelty 8 (old default) | 43% (SPL 0.37) | 42% (0.35) | 91% (0.81) |
+| novelty 4 | 55% (0.49) | 44% (0.38) | 93% (0.84) |
+| **novelty 2** (new default) | **75% (0.66)** | **49% (0.44)** | **98% (0.89)** |
+
+Novelty 2 is better on all three sets, also on known terrain than v5 (97%, 0.87). Caution: the
+weight was chosen on these test pairs (3 values tried). `go_to` also stops after 3 steps when the
+legs' own memory has no path to the place (a different component, e.g. the other side of a gate
+building) and says so, instead of walking 150 steps.
+
+**Forest task with Claude (Viridian north -> Route 2 -> forest -> Pewter, `--task forest`, repel on,
+forest trainers pre-marked as beaten by `make_forest_states.py`), Haiku 5.5, 150 decisions:**
+
+| Haiku 5.5 | Success | Decisions | $ / episode |
+|---|---|---|---|
+| alone | 0/3 | 150 | 0.08 |
+| + BFS legs + pointing | 0/3 | 150 | 0.11 |
+| + JEPA v7 legs + pointing | 0/3 | 150 | 0.09 |
+| + JEPA v8 door legs + pointing | 4/5 | 116 (87-150) | 0.08 |
+| + JEPA v8 door + replay legs + pointing | 5/5 | 73 (45-104) | 0.05 |
+| + JEPA v8 door + replay legs, thumbnail memory + checks + pointing | 5/5 | 24 (8-40) | 0.014 |
+| + **same + fixed place screenshots, goal filter, loop breaker** + pointing | **5/5** | **8 (5-12)** | **0.003** |
+| + oracle legs + pointing (ceiling), old place screenshots | 5/5 | 11 (7-23) | 0.005 |
+| + **oracle legs + pointing (ceiling), fixed place screenshots** | **5/5** | **8 (7-9)** | **0.003** |
+
+Oracle legs (`OracleNavigator`, privileged, evaluation only): shortest path over every recorded RAM
+transition, through doors and gate buildings, replans when a move is blocked. They reach Pewter from
+8/8 start points in one `go_to` (`scripts/eval_cross.py`). With them Haiku needs ~9 decisions: so
+for this task the bottleneck is the legs, not the small model. The learned legs: 0/8 on the same
+cross-building test.
+
+An independent review (2026-11-24) found, and these are fixed:
+- `GameBoy.step` returned in the middle of a door fade: black or half-drawn screenshots, and RAM showed
+  the new map with the old x, y for some frames. Haiku saw "screen fully black" 17-40 times per
+  episode. Now `step` waits until the fade is over and input is accepted (`_settle_warp`).
+- These stale positions made wormhole edges in the geodesic graph (Route 2 north "connected" to the
+  forest gate): 405 impossible test pairs on Route 2. `geodesic.py` now drops jumps > 2 tiles; the
+  Route 2 "long" pairs were never real: the Route 2 tables above count 38 such impossible pairs as
+  failures (0% for every navigator). On the 62 feasible pairs (count by the review, not re-run): BFS ~98%, v7 novelty 2 ~79%.
+- Memory edges: tried building them from pixels only (black / fade frames bridged), so gates connect.
+  Result: look-alike interiors (all small houses, the two identical forest gates) merge into shared
+  nodes and create shortcuts that do not exist (Viridian north -> Pewter in 20 hops); legs then walked
+  from Route 2 back into Viridian. Kept as `build_topo.py --pixel_edges`; the default stays the
+  outdoor-only (RAM-filtered) memory. Next: door context (match indoor screens only against memory
+  recorded after the same door).
+
+**Door-context memory** (`build_topo.py --doors runs/jepa_v7/indoor_probe.pt`, navigator name
+`topod-k5+...`, 2026-11-25). Pixels only at run time:
+- *Fades:* black or half-faded screens (std < 40 or mean < 50) cut each recording into stretches.
+- *Indoor probe:* an MLP on the embedding says indoor / outdoor (trained with RAM labels like the
+  position probe; 99.8% on held-out episodes of recorded areas; on forest areas missing from the
+  training half it fails, 36% of their frames called indoor: it recognises places, it does not
+  generalise). A stretch is indoors by majority vote. A simple "every fade toggles inside/outside"
+  rule was wrong in 9% of episodes (stairs: indoor -> indoor warps).
+- *Buildings:* consecutive indoor stretches form a visit; its doors are the outdoor nodes just before
+  and after. Visits that share a door are one building, and each building gets its own nodes, so
+  look-alike interiors in different places no longer merge (v7: 19 buildings, 240 door / stairs
+  edges, no shortcut: Viridian north -> Pewter 181 hops).
+- *Planner:* tracks indoors / outdoors and the door it came through (`observe`, also on Claude's own
+  presses), matches indoor screens only against that building's nodes, presses the recorded button
+  on door edges, and indoors follows the recorded buttons along the path (the MPC wandered in the
+  small gate rooms, where every screen is about equally close to the goal).
+
+Cross-building test, `go_to pewter_city_south` (1,000 steps, `scripts/eval_cross.py`):
+
+| Legs | From Viridian / Route 2 (3 starts) | From the forest (5 starts) |
+|---|---|---|
+| oracle (privileged) | 3/3 (209-225 steps) | 5/5 (27-163) |
+| v7 outdoor-only memory | 0/3 | 0/5 |
+| v7 pixel edges (no context) | 0/3 | 0/5 |
+| **v7 door context** | 0/3 | **5/5** (34-247) |
+
+From the forest the learned legs now walk through the maze, the gate building and Route 2 to Pewter
+in one `go_to`. From the south they get lost on Route 2 before the gate, in a 1-tile corridor
+(x = 7) that random walks rarely follow: same pattern as the Route 22 gap.
+
+**v8: more recordings + fade flag + replay.** v8 = v7 fine-tuned on 400 more episodes along the
+Route 2 corridor and the gate doors (`make_route2_states.py`, seed 41). The emulator now waits until
+a warp fade ends (`_settle_warp`), so recordings no longer contain fade frames; instead `record.py`
+stores a per-step `fade` flag and `build_doors` cuts the stretches there. Replay legs (`topodr`)
+press the button recorded on the next memory edge, and fall back to MPC when the screen does not
+change.
+
+| Legs | Forest test | Route 2 test | Known terrain | Cross test (8 starts) |
+|---|---|---|---|---|
+| v8 door context (`topod`) | 80% (SPL 0.70) | 91% (0.78) | 98% (0.87) | 4/8 |
+| v8 door + replay (`topodr`) | 77% (0.67) | 95% (0.83) | 96% (0.90) | 4/8 |
+| BFS (privileged) | - | 100% (0.99) | - | - |
+
+The south starts still fail on Route 2 before the gate (look-alike tiles around x 3-5, y 48-53).
+With Haiku the replay legs are the better choice: 5/5 at ~half the decisions. Most progress comes
+from short `walk_to` hops; `go_to` reaches the goal in only 1-9 of 10-21 calls per episode. Tried
+and rejected: sub-goal lookahead k2/k3 (0-1/4), dropping edges that failed (1/8), position
+sub-goals, cutting stretches at indoor-classifier flips.
+
+**Look-alike screens on Route 2, fixed (thumbnail memory + four checks).** The south starts failed
+because the encoder gives almost the same latent to screens that differ in ~45% of their pixels:
+(8,44) north of the Route 2 ledge and (8,47)/(8,48) south of it (also the probe reads all three as
+the same tile; likely the temporal-similarity term in the loss). The memory then holds a shortcut
+over the ledge. A finer radius (0.7, 0.5) did not split these nodes (still 4/8).
+Fixes in `TopoMemory` / `TopoPlanner` (pixels only at play time):
+
+1. Memory key = [latent, 0.5 x 8x8-pooled screen] (`build_topo.py --pix_w 0.5`). Same tile, other
+   facing: thumbnail L2 0.2-0.4; neighbouring tile: >= 2.6. Node purity 0.77 -> 0.99.
+2. A recorded button that did not move us (thumbnail L2 < 1, not a frame hash: animated tiles)
+   means we are not at that edge's start node: rule it out while we stand on this tile. If it was
+   the nearest node, the edge is blocked (an item or NPC not in the recordings): drop it for this leg.
+3. A new "here" may be at most 3 hops closer to the goal than the last one (the forest's south
+   entrance looks like its north exit, 135 hops closer).
+4. Buttons that did not move us are remembered per tile and passed to the local planner.
+
+| Replay legs (v8) | Forest test | Route 2 test | Known terrain | Cross test (8 starts) |
+|---|---|---|---|---|
+| door memory, before the fixes | 77% (SPL 0.67) | 95% (0.83) | 96% (0.90) | 4/8 |
+| door memory + checks 2-4 | 71% (0.66) | 95% (0.85) | 97% (0.91) | - |
+| **thumbnail memory + checks** | **79% (0.76)** | **100% (0.98)** | **99% (0.95)** | **8/8** (27-227 steps) |
+| oracle (privileged) | - | - | - | 8/8 (27-225) |
+
+Without replay (`topod`) the cross test stays 4/8: checks 2 and 4 act on recorded-button presses.
+With these legs Haiku needs 24 decisions instead of 73 on the forest task (oracle legs: 11).
+
+**Why `go_to` still failed in the Haiku runs (fixed).** Haiku chains `go_to` over named places; 2 of
+the 17 place screenshots were broken: `route_2_north` was black (state saved during a door fade) and
+`viridian_forest_south` half black (map drawn row by row after a door). `make_places.py` now waits
+120 frames before the screenshot. Also fixed in `TopoPlanner`:
+
+- goal nodes: only nodes within +1.0 of the best match (before: always the 3 nearest, which for a
+  bad screenshot included a node inside a Pewter house, so the legs walked north to Pewter);
+- goal screenshots count as "in memory" up to distance 5.0 (current screen: 2.0);
+- indoors in an unknown building (episode starts inside): use all indoor nodes, not none;
+- loop breaker: a recorded edge pressed 3 times in one leg is dropped for that leg (two look-alike
+  forest nodes whose recorded buttons pointed at each other).
+
+| Replay legs (v8, thumbnail memory) | Forest test | Route 2 test | Known terrain | Cross (8) | 8 places x 3 starts |
+|---|---|---|---|---|---|
+| before these fixes | 79% (SPL 0.76) | 100% (0.98) | 99% (0.95) | 8/8 | 19/24 |
+| **after** | **100% (0.94)** | **100% (0.97)** | **100% (0.96)** | **8/8** | **24/24** |
+
+With these legs Haiku solves the forest task in 8.2 decisions (5-12), the same as with the oracle
+legs on the same fixed place screenshots (8.2, 7-9; the earlier 11 used the broken screenshots):
+every `go_to` arrives, so Haiku walks gate -> forest exit -> Route 2 north -> Pewter. Buttons per
+episode: learned legs ~233, oracle 225-484.
+All of this is on recorded terrain (Route 2 and the forest were recorded and trained on in v6-v8);
+unseen areas are untested.
+
+**Oracle check (fair):** Haiku with oracle legs on the fixed place screenshots: 5/5, 8.2 decisions
+(7-9), $0.003 per episode; the learned legs above: 5/5, 8.2 (5-12), $0.003.
+
+**Route 22 again (recorded since v4; v4 legs reached only 22% of long pairs):** replay legs with the
+door memory 100% of 150 pairs (long 36/36), SPL 0.65; with the thumbnail memory 100%, SPL 0.66.
+
+**Unrecorded ground: north Pewter City (y < 8, in no recording), `scripts/eval_explore.py`.**
+Four goal tiles there (screenshots taken by the BFS walker, setup only); go_to from the Pewter south
+entrance, 300 steps. Before each test, an exploration walk from the same entrance; its outdoor
+frames are added to the memory while playing (`TopoMemory.extend_frames`, pixels only, with the
+buttons for replay).
+
+| Exploration walk | Memory | New nodes | Goals reached |
+|---|---|---|---|
+| none | thumbnail 0.5 | 0 | 0/4 |
+| sticky random, 1000 / 3000 steps (never gets above y 8) | thumbnail 0.5 | 9 / 149 | 0/4 |
+| frontier explorer, 500-2000 steps (PRIVILEGED stand-in for a human / Claude) | thumbnail 0.5 | 88-115 | 0/4 |
+| same | thumbnail 0.5, latent x 0.1 | 62-63 | 1/4 |
+
+Pixel-only explorers did not reach the area: novelty in imagined latents walks in and out of a door
+(the world model cannot predict what is behind it), with doors blocked it leaves Pewter, with the
+memory as "already seen" reference it stays on 4 tiles.
+
+The main cause, measured: **the encoder is unstable on screens it was not trained on.** At goal
+tile (28, 6) the explored frame and the goal screenshot are almost the same picture (thumbnail L2
+0.18) but their latents are 11.75 apart; on recorded ground two frames on one tile are typically
+0.95 apart. A key led by the thumbnail (latent x 0.1) finds 1/4 goals but breaks recorded terrain
+(cross test 1/8, forest 98%, SPL 0.88 on known terrain), so the default stays latent x 1.
+
+Conclusion: on recorded ground the legs are as good as the oracle for Haiku; on new ground they
+need an encoder that is stable on new screens (more varied training data, a weaker temporal
+similarity term, or a frozen pretrained encoder such as V-JEPA 2) and an explorer.
+
+
 ## Run
 
 ```bash

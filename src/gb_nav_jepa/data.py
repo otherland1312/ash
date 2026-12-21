@@ -24,6 +24,9 @@ MAP_OFFSETS = {
     0x00: (0, 36),  # pallet_town
     0x01: (-10, -36),  # viridian_city
     0x21: (-50, -28),  # route_22, west of Viridian (measured from recorded crossings)
+    0x0D: (0, -108),  # route_2, north of Viridian (scripts/make_forest_states.py crossings)
+    0x02: (-10, -144),  # pewter_city, north of route_2 (same)
+    0x33: (100, -200),  # viridian_forest: reached only through gate buildings, own disjoint block
 }
 
 

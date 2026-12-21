@@ -36,7 +36,9 @@ def main():
         for t in range(len(r) - 1):
             if ok[t] and ok[t + 1]:
                 a, b = (int(gx[t]), int(gy[t])), (int(gx[t + 1]), int(gy[t + 1]))
-                if a != b:
+                # one step moves 1 tile (a ledge jump 2); a larger jump is a stale position at a warp
+                # (RAM shows the new map with the old x, y for a few frames)
+                if a != b and abs(a[0] - b[0]) + abs(a[1] - b[1]) <= 2:
                     adj.setdefault(a, set()).add(b)
     print(f"tile graph: {len(adj)} tiles with outgoing moves, {sum(map(len, adj.values()))} directed edges")
 

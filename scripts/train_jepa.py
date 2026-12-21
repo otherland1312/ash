@@ -90,6 +90,7 @@ def main():
     ap.add_argument("--val_frac", type=float, default=0.1)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--init", default=None, help="fine-tune: start from this checkpoint (model, probe, normalisation)")
     ap.add_argument("--probe_pred", action="store_true",
                     help="also train the probe on predicted (unrolled) embeddings, so it reads planner states")
     args = ap.parse_args()
@@ -120,6 +121,12 @@ def main():
     mu = torch.tensor(allloc.mean(1), device=device).view(1, 1, 2)
     sd = torch.tensor(allloc.std(1), device=device).view(1, 1, 2)
     probe = nn.Sequential(nn.Linear(args.dim, 512), nn.ReLU(), nn.Linear(512, 2)).to(device)
+    if args.init:
+        ck = torch.load(args.init, map_location=device, weights_only=False)
+        jepa.load_state_dict(ck["jepa"])
+        probe.load_state_dict(ck["probe"])
+        mu, sd = ck["mu"].to(device), ck["sd"].to(device)
+        print(f"initialised from {args.init}")
 
     opt = AdamW(jepa.parameters(), lr=args.lr, weight_decay=1e-5)
     popt = AdamW(probe.parameters(), lr=1e-3, weight_decay=1e-5)

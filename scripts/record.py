@@ -12,6 +12,7 @@ One compressed .npz per episode in --out:
   ram      int32 (T+1, F)          RamState fields, order in meta.json
   walkable uint8 (T+1, 9, 10)      walkable grid around the player
   ticks    int16 (T,)              emulator frames each action took
+  fade     bool  (T,)              a black / fading screen was shown during that step (a door)
 
     uv run python scripts/record.py --rom roms/red.gb --episodes 200 --len 128
 """
@@ -76,7 +77,7 @@ def main():
     for ep in trange(args.episodes, desc="episodes"):
         gb.load(starts[ep % len(starts)])
         gb.pyboy.tick(1, True, False)
-        frames, rams, walks, acts, ticks = [], [], [], [], []
+        frames, rams, walks, acts, ticks, fades = [], [], [], [], [], []
         f, r, w = snapshot(gb)
         frames.append(f), rams.append(r), walks.append(w)
         last = None
@@ -88,6 +89,7 @@ def main():
             else:
                 a = pick_action(rng, last, args.sticky, args.p_button)
             ticks.append(gb.step(a))
+            fades.append(gb.last_fade)
             acts.append(ACTIONS.index(a))
             last = a
             f, r, w = snapshot(gb)
@@ -100,6 +102,7 @@ def main():
             ram=np.array(rams, np.int32),
             walkable=np.stack(walks).astype(np.uint8),
             ticks=np.array(ticks, np.int16),
+            fade=np.array(fades, bool),
         )
         total_steps += len(acts)
     gb.close()
