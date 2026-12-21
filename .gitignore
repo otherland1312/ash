@@ -1,0 +1,26 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Never commit game data: ROMs, save states, SRAM, recordings, screenshots
+roms/*
+!roms/README.md
+*.gb
+*.gbc
+*.sav
+*.ram
+*.rtc
+*.state
+states/
+data/
+runs/**
+# keep the Claude-run results (text logs of tool calls, no frames)
+!runs/m4_*/
+!runs/m4_*/*.json

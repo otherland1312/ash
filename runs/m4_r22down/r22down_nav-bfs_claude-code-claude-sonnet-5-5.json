@@ -1,0 +1,483 @@
+{
+ "args": {
+  "rom": "roms/red.gb",
+  "task": "r22down",
+  "mode": "nav",
+  "legs": "bfs",
+  "ckpt": "runs/jepa_v5/latest.pt",
+  "brain": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "episodes": 5,
+  "max_calls": 40,
+  "max_buttons": 3000,
+  "max_cost": 50.0,
+  "out": "runs/m4_r22down"
+ },
+ "episodes": [
+  {
+   "calls": 2,
+   "buttons": 170,
+   "claude_buttons": 0,
+   "nav_steps": 170,
+   "go_to": 2,
+   "go_to_arrived": 0,
+   "tokens": {
+    "input": 4,
+    "output": 254,
+    "cache_read": 2965,
+    "cache_write": 1425
+   },
+   "cost": 0.0067035,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "route_22_west",
+      "note": "Turn 1: heading to route_22_west via navigator from route 22 north."
+     },
+     "result": "did not arrive at route_22_west within 150 steps; stopped",
+     "buttons": 150,
+     "pos": [
+      -18,
+      -13
+     ],
+     "map": 33
+    },
+    {
+     "call": 2,
+     "tool": "go_to",
+     "input": {
+      "place": "route_22_west",
+      "note": "Turn 2: retrying navigator to route_22_west; seems to be on a sandy corridor already."
+     },
+     "result": "stopped after 20 steps (task goal reached)",
+     "buttons": 170,
+     "pos": [
+      -38,
+      -13
+     ],
+     "map": 33
+    },
+    {
+     "secs": 6.249441385269165
+    }
+   ]
+  },
+  {
+   "calls": 4,
+   "buttons": 170,
+   "claude_buttons": 18,
+   "nav_steps": 152,
+   "go_to": 2,
+   "go_to_arrived": 0,
+   "tokens": {
+    "input": 8,
+    "output": 545,
+    "cache_read": 5251,
+    "cache_write": 3753
+   },
+   "cost": 0.0158987,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "route_22_west",
+      "note": "Turn 1: using navigator to go to route_22_west from the upper sandy path."
+     },
+     "result": "did not arrive at route_22_west within 150 steps; stopped",
+     "buttons": 150,
+     "pos": [
+      -18,
+      -13
+     ],
+     "map": 33
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Turn 3: navigator timed out. Now on a sandy strip with ledge below; walking west manually."
+     },
+     "result": "pressed left left left left left left left left",
+     "buttons": 158,
+     "pos": [
+      -26,
+      -13
+     ],
+     "map": 33
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Turn 4: continuing west along the sandy strip with ledge below; the grass is to the northwest."
+     },
+     "result": "pressed left left left left left left left left left left",
+     "buttons": 168,
+     "pos": [
+      -36,
+      -13
+     ],
+     "map": 33
+    },
+    {
+     "call": 4,
+     "tool": "go_to",
+     "input": {
+      "place": "route_22_west",
+      "note": "Turn 5: retrying go_to route_22_west after walking left along the sandy strip."
+     },
+     "result": "stopped after 2 steps (task goal reached)",
+     "buttons": 170,
+     "pos": [
+      -38,
+      -13
+     ],
+     "map": 33
+    },
+    {
+     "secs": 11.365225315093994
+    }
+   ]
+  },
+  {
+   "calls": 4,
+   "buttons": 170,
+   "claude_buttons": 20,
+   "nav_steps": 150,
+   "go_to": 1,
+   "go_to_arrived": 0,
+   "tokens": {
+    "input": 10,
+    "output": 687,
+    "cache_read": 7535,
+    "cache_write": 3920
+   },
+   "cost": 0.018197,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "route_22_west",
+      "note": "Heading to route_22_west from the upper sandy path."
+     },
+     "result": "did not arrive at route_22_west within 150 steps; stopped",
+     "buttons": 150,
+     "pos": [
+      -18,
+      -13
+     ],
+     "map": 33
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "On sandy path in Route 22 (2-tile wide corridor?). Walking west manually since go_to timed out."
+     },
+     "result": "pressed left left left left left left left left",
+     "buttons": 158,
+     "pos": [
+      -26,
+      -13
+     ],
+     "map": 33
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Walking west along the corridor manually; goal far west part of Route 22 lower corridor."
+     },
+     "result": "pressed left left left left left left left left left left",
+     "buttons": 168,
+     "pos": [
+      -36,
+      -13
+     ],
+     "map": 33
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Continuing west along corridor; goal far west of Route 22 lower corridor."
+     },
+     "result": "pressed left left left left left left left left left left",
+     "buttons": 170,
+     "pos": [
+      -38,
+      -13
+     ],
+     "map": 33
+    },
+    {
+     "secs": 12.886687994003296
+    }
+   ]
+  },
+  {
+   "calls": 3,
+   "buttons": 170,
+   "claude_buttons": 20,
+   "nav_steps": 150,
+   "go_to": 1,
+   "go_to_arrived": 0,
+   "tokens": {
+    "input": 8,
+    "output": 556,
+    "cache_read": 6330,
+    "cache_write": 2733
+   },
+   "cost": 0.0136745,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "route_22_west",
+      "note": "Starting on Route 22 upper path; navigating to western part of lower corridor."
+     },
+     "result": "did not arrive at route_22_west within 150 steps; stopped",
+     "buttons": 150,
+     "pos": [
+      -18,
+      -13
+     ],
+     "map": 33
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Walking west along the corridor on Route 22; the go_to timed out earlier."
+     },
+     "result": "pressed left left left left left left left left left left",
+     "buttons": 160,
+     "pos": [
+      -28,
+      -13
+     ],
+     "map": 33
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Continuing west along Route 22 corridor; go_to timed out earlier. Water to the south, hedge to the north."
+     },
+     "result": "pressed left left left left left left left left left left",
+     "buttons": 170,
+     "pos": [
+      -38,
+      -13
+     ],
+     "map": 33
+    },
+    {
+     "secs": 10.6977379322052
+    }
+   ]
+  },
+  {
+   "calls": 4,
+   "buttons": 170,
+   "claude_buttons": 20,
+   "nav_steps": 150,
+   "go_to": 1,
+   "go_to_arrived": 0,
+   "tokens": {
+    "input": 8,
+    "output": 598,
+    "cache_read": 5251,
+    "cache_write": 3759
+   },
+   "cost": 0.016443700000000002,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "route_22_west",
+      "note": "Goal: reach west part of the narrow lower corridor of Route 22. Starting from route_22_north, using navigator."
+     },
+     "result": "did not arrive at route_22_west within 150 steps; stopped",
+     "buttons": 150,
+     "pos": [
+      -18,
+      -13
+     ],
+     "map": 33
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Walking west manually along corridor on Route 22 after navigator timed out."
+     },
+     "result": "pressed left left left left left left left left",
+     "buttons": 158,
+     "pos": [
+      -26,
+      -13
+     ],
+     "map": 33
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Continuing west along corridor on Route 22; water to south, bushes/ledge to north."
+     },
+     "result": "pressed left left left left left left left left left left",
+     "buttons": 168,
+     "pos": [
+      -36,
+      -13
+     ],
+     "map": 33
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Continuing west along corridor on Route 22; water south, bushes north."
+     },
+     "result": "pressed left left left left left left left left left left",
+     "buttons": 170,
+     "pos": [
+      -38,
+      -13
+     ],
+     "map": 33
+    },
+    {
+     "secs": 11.951595783233643
+    }
+   ]
+  }
+ ]
+}

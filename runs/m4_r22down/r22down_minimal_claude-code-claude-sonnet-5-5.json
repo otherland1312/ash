@@ -1,0 +1,529 @@
+{
+ "args": {
+  "rom": "roms/red.gb",
+  "task": "r22down",
+  "mode": "minimal",
+  "legs": "jepa",
+  "ckpt": "runs/jepa_v5/latest.pt",
+  "brain": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "episodes": 5,
+  "max_calls": 150,
+  "max_buttons": 4000,
+  "max_cost": 50.0,
+  "out": "runs/m4_r22down"
+ },
+ "episodes": [
+  {
+   "calls": 4,
+   "buttons": 22,
+   "claude_buttons": 22,
+   "nav_steps": 0,
+   "go_to": 0,
+   "go_to_arrived": 0,
+   "tokens": {
+    "input": 8,
+    "output": 644,
+    "cache_read": 2928,
+    "cache_write": 4419
+   },
+   "cost": 0.018089099999999997,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Start: on sandy path upper Route 22. Heading west first to find the way down to the lower corridor."
+     },
+     "result": "pressed left left left left left left",
+     "buttons": 6,
+     "pos": [
+      -34,
+      -24
+     ],
+     "map": 33
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "At west edge of sandy path near trees/building. Trying to go south past ledge/trees to lower corridor."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 12,
+     "pos": [
+      -34,
+      -18
+     ],
+     "map": 33
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "In tall grass east of trees. Heading down past ledge to the lower corridor, then go west."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 18,
+     "pos": [
+      -34,
+      -13
+     ],
+     "map": 33
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "On sandy path below ledge. Heading west along corridor."
+     },
+     "result": "pressed left left left left left left left left",
+     "buttons": 22,
+     "pos": [
+      -38,
+      -13
+     ],
+     "map": 33
+    },
+    {
+     "secs": 12.523353576660156
+    }
+   ]
+  },
+  {
+   "calls": 3,
+   "buttons": 20,
+   "claude_buttons": 20,
+   "nav_steps": 0,
+   "go_to": 0,
+   "go_to_arrived": 0,
+   "tokens": {
+    "input": 6,
+    "output": 865,
+    "cache_read": 2875,
+    "cache_write": 2532
+   },
+   "cost": 0.015567,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Heading west along the sandy path on Route 22."
+     },
+     "result": "pressed down down left left left left",
+     "buttons": 6,
+     "pos": [
+      -33,
+      -22
+     ],
+     "map": 33
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Trying to go down along west edge to reach lower corridor."
+     },
+     "result": "pressed left left down down down down",
+     "buttons": 12,
+     "pos": [
+      -34,
+      -18
+     ],
+     "map": 33
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Going down out of grass to sandy path, then west along lower corridor."
+     },
+     "result": "pressed down down down down left left left left",
+     "buttons": 20,
+     "pos": [
+      -38,
+      -14
+     ],
+     "map": 33
+    },
+    {
+     "secs": 12.56222152709961
+    }
+   ]
+  },
+  {
+   "calls": 4,
+   "buttons": 19,
+   "claude_buttons": 19,
+   "nav_steps": 0,
+   "go_to": 0,
+   "go_to_arrived": 0,
+   "tokens": {
+    "input": 8,
+    "output": 806,
+    "cache_read": 3607,
+    "cache_write": 3683
+   },
+   "cost": 0.0180049,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Start: on sandy path. Heading down then west to lower corridor."
+     },
+     "result": "pressed down down left left left left",
+     "buttons": 6,
+     "pos": [
+      -33,
+      -22
+     ],
+     "map": 33
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Trying to jump ledge south toward lower corridor, then go west."
+     },
+     "result": "pressed down down down",
+     "buttons": 9,
+     "pos": [
+      -33,
+      -19
+     ],
+     "map": 33
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Below ledge in grass; heading down to sandy strip then west."
+     },
+     "result": "pressed down down down down left left left left",
+     "buttons": 17,
+     "pos": [
+      -36,
+      -14
+     ],
+     "map": 33
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "On sandy strip; heading west along it."
+     },
+     "result": "pressed left left left left left left left left",
+     "buttons": 19,
+     "pos": [
+      -38,
+      -14
+     ],
+     "map": 33
+    },
+    {
+     "secs": 13.269053220748901
+    }
+   ]
+  },
+  {
+   "calls": 4,
+   "buttons": 22,
+   "claude_buttons": 22,
+   "nav_steps": 0,
+   "go_to": 0,
+   "go_to_arrived": 0,
+   "tokens": {
+    "input": 8,
+    "output": 881,
+    "cache_read": 3607,
+    "cache_write": 3746
+   },
+   "cost": 0.018912400000000003,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Turn1: on sandy path of Route 22; heading west first to see the map. Goal: reach the west end of the lower corridor."
+     },
+     "result": "pressed left left left left left left",
+     "buttons": 6,
+     "pos": [
+      -34,
+      -24
+     ],
+     "map": 33
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Turn2: at west end of upper sandy path; heading down (ledge jump) to lower corridor, then west."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 12,
+     "pos": [
+      -34,
+      -18
+     ],
+     "map": 33
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Turn3: in grass east of tree column; going down past ledge to lower corridor, then west."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 18,
+     "pos": [
+      -34,
+      -13
+     ],
+     "map": 33
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Turn4: on sandy corridor below ledge; heading west along it."
+     },
+     "result": "pressed left left left left left left left left",
+     "buttons": 22,
+     "pos": [
+      -38,
+      -13
+     ],
+     "map": 33
+    },
+    {
+     "secs": 13.957196712493896
+    }
+   ]
+  },
+  {
+   "calls": 3,
+   "buttons": 20,
+   "claude_buttons": 20,
+   "nav_steps": 0,
+   "go_to": 0,
+   "go_to_arrived": 0,
+   "tokens": {
+    "input": 6,
+    "output": 414,
+    "cache_read": 2875,
+    "cache_write": 2557
+   },
+   "cost": 0.0111195,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "Start: upper Route 22 sandy path. Heading west first, then will find way down to the lower corridor."
+     },
+     "result": "pressed left left left left left left",
+     "buttons": 6,
+     "pos": [
+      -34,
+      -24
+     ],
+     "map": 33
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "At west edge of upper path; trees to left. Trying to go down along the open area then lower corridor west."
+     },
+     "result": "pressed down down down down down down",
+     "buttons": 12,
+     "pos": [
+      -34,
+      -18
+     ],
+     "map": 33
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down",
+       "down",
+       "left",
+       "left",
+       "left",
+       "left"
+      ],
+      "note": "In tall grass west edge; heading down past grass to the lower path then west."
+     },
+     "result": "pressed down down down down left left left left",
+     "buttons": 20,
+     "pos": [
+      -38,
+      -14
+     ],
+     "map": 33
+    },
+    {
+     "secs": 9.336149454116821
+    }
+   ]
+  }
+ ]
+}

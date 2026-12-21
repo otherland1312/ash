@@ -1,0 +1,269 @@
+{
+ "args": {
+  "rom": "roms/red.gb",
+  "task": "pokecenter",
+  "mode": "nav",
+  "legs": "bfs",
+  "ckpt": "runs/jepa_v4/latest.pt",
+  "brain": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "episodes": 5,
+  "max_calls": 40,
+  "max_buttons": 3000,
+  "max_cost": 5.0,
+  "out": "runs/m4_v1"
+ },
+ "episodes": [
+  {
+   "calls": 2,
+   "buttons": 81,
+   "claude_buttons": 1,
+   "nav_steps": 80,
+   "go_to": 1,
+   "go_to_arrived": 1,
+   "tokens": {
+    "input": 6,
+    "output": 346,
+    "cache_read": 4871,
+    "cache_write": 1513
+   },
+   "cost": 0.0082287,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_pokecenter_door",
+      "note": "Start: heading to Viridian Pokecenter door, then press up to enter."
+     },
+     "result": "arrived at viridian_pokecenter_door after 80 steps",
+     "buttons": 80,
+     "pos": [
+      13,
+      -10
+     ],
+     "map": 1
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "At the Pokecenter door; pressing up to enter."
+     },
+     "result": "pressed up",
+     "buttons": 81,
+     "pos": null,
+     "map": 41
+    },
+    {
+     "secs": 6.771897554397583
+    }
+   ]
+  },
+  {
+   "calls": 2,
+   "buttons": 81,
+   "claude_buttons": 1,
+   "nav_steps": 80,
+   "go_to": 1,
+   "go_to_arrived": 1,
+   "tokens": {
+    "input": 4,
+    "output": 243,
+    "cache_read": 2810,
+    "cache_write": 1377
+   },
+   "cost": 0.0064425,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_pokecenter_door",
+      "note": "Start: navigating to Viridian Pokecenter door, then press up to enter."
+     },
+     "result": "arrived at viridian_pokecenter_door after 80 steps",
+     "buttons": 80,
+     "pos": [
+      13,
+      -10
+     ],
+     "map": 1
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "At pokecenter door; pressing up to enter."
+     },
+     "result": "pressed up",
+     "buttons": 81,
+     "pos": null,
+     "map": 41
+    },
+    {
+     "secs": 5.377326965332031
+    }
+   ]
+  },
+  {
+   "calls": 2,
+   "buttons": 81,
+   "claude_buttons": 1,
+   "nav_steps": 80,
+   "go_to": 1,
+   "go_to_arrived": 1,
+   "tokens": {
+    "input": 4,
+    "output": 258,
+    "cache_read": 2810,
+    "cache_write": 1384
+   },
+   "cost": 0.00661,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_pokecenter_door",
+      "note": "Start: Pallet Town. Navigating to the Viridian Pokecenter door, then press up to enter."
+     },
+     "result": "arrived at viridian_pokecenter_door after 80 steps",
+     "buttons": 80,
+     "pos": [
+      13,
+      -10
+     ],
+     "map": 1
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "At Pokecenter door in Viridian; pressing up to enter."
+     },
+     "result": "pressed up",
+     "buttons": 81,
+     "pos": null,
+     "map": 41
+    },
+    {
+     "secs": 5.430209398269653
+    }
+   ]
+  },
+  {
+   "calls": 2,
+   "buttons": 81,
+   "claude_buttons": 1,
+   "nav_steps": 80,
+   "go_to": 1,
+   "go_to_arrived": 1,
+   "tokens": {
+    "input": 6,
+    "output": 400,
+    "cache_read": 5568,
+    "cache_write": 837
+   },
+   "cost": 0.007218100000000001,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_pokecenter_door",
+      "note": "Start in Pallet Town; heading to Viridian Pokecenter door, then press up to enter."
+     },
+     "result": "arrived at viridian_pokecenter_door after 80 steps",
+     "buttons": 80,
+     "pos": [
+      13,
+      -10
+     ],
+     "map": 1
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "At pokecenter door; pressing up to enter."
+     },
+     "result": "pressed up",
+     "buttons": 81,
+     "pos": null,
+     "map": 41
+    },
+    {
+     "secs": 6.89353346824646
+    }
+   ]
+  },
+  {
+   "calls": 2,
+   "buttons": 81,
+   "claude_buttons": 1,
+   "nav_steps": 80,
+   "go_to": 1,
+   "go_to_arrived": 1,
+   "tokens": {
+    "input": 6,
+    "output": 393,
+    "cache_read": 4873,
+    "cache_write": 1533
+   },
+   "cost": 0.008749100000000001,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_pokecenter_door",
+      "note": "Start: Pallet Town. Heading to Viridian Pokecenter door, then press up to enter."
+     },
+     "result": "arrived at viridian_pokecenter_door after 80 steps",
+     "buttons": 80,
+     "pos": [
+      13,
+      -10
+     ],
+     "map": 1
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "At Pokecenter door; pressing up to enter."
+     },
+     "result": "pressed up",
+     "buttons": 81,
+     "pos": null,
+     "map": 41
+    },
+    {
+     "secs": 6.79993200302124
+    }
+   ]
+  }
+ ]
+}

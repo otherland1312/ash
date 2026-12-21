@@ -1,0 +1,1012 @@
+{
+ "args": {
+  "rom": "roms/red.gb",
+  "task": "school",
+  "mode": "nav",
+  "legs": "jepa",
+  "ckpt": "runs/jepa_v4/latest.pt",
+  "brain": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "episodes": 5,
+  "max_calls": 40,
+  "max_buttons": 3000,
+  "max_cost": 5.0,
+  "out": "runs/m4_v1"
+ },
+ "episodes": [
+  {
+   "calls": 14,
+   "buttons": 154,
+   "claude_buttons": 67,
+   "nav_steps": 87,
+   "go_to": 2,
+   "go_to_arrived": 2,
+   "tokens": {
+    "input": 42,
+    "output": 4206,
+    "cache_read": 31426,
+    "cache_write": 19608
+   },
+   "cost": 0.0974492,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_city_south",
+      "note": "Start: heading to Viridian City south, then go to school house in the north-west."
+     },
+     "result": "arrived at viridian_city_south after 67 steps",
+     "buttons": 67,
+     "pos": [
+      11,
+      -1
+     ],
+     "map": 1
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen looks like Route 1 (tree corridor), not Viridian yet. Walking north to reach Viridian, then go to school house NW."
+     },
+     "result": "pressed up up up up up",
+     "buttons": 72,
+     "pos": [
+      11,
+      -6
+     ],
+     "map": 1
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Sign blocks north; going around left toward gap in tree line at top-left."
+     },
+     "result": "pressed left left left left up up up",
+     "buttons": 79,
+     "pos": [
+      7,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "In gap of tree line; heading north toward school house."
+     },
+     "result": "pressed up up up up up",
+     "buttons": 84,
+     "pos": [
+      7,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 5,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing north toward school house in Viridian; in gap of tree line."
+     },
+     "result": "pressed up up up up up",
+     "buttons": 89,
+     "pos": [
+      7,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 6,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing north toward school house in Viridian; in gap of tree line, keep going up."
+     },
+     "result": "pressed up up up up up",
+     "buttons": 94,
+     "pos": [
+      7,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 7,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing north toward school house in Viridian; keep going up through gap."
+     },
+     "result": "pressed up up up up up",
+     "buttons": 99,
+     "pos": [
+      7,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 8,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing north toward school house in Viridian; keep going up."
+     },
+     "result": "pressed up up up up up",
+     "buttons": 104,
+     "pos": [
+      7,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 9,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing north toward school house in Viridian; keep going up."
+     },
+     "result": "pressed up up up up up",
+     "buttons": 109,
+     "pos": [
+      7,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 10,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing north toward school house in Viridian; keep going up. Check position after."
+     },
+     "result": "pressed up up up up up",
+     "buttons": 114,
+     "pos": [
+      7,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 11,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_mart_door",
+      "note": "Walked too far north (probably Route 2). Resetting to the Mart door, then go up/left to the school house, which is NW of the Mart."
+     },
+     "result": "arrived at viridian_mart_door after 20 steps",
+     "buttons": 134,
+     "pos": [
+      19,
+      -16
+     ],
+     "map": 1
+    },
+    {
+     "call": 12,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "From Mart door, heading left then up toward school house (NW of Mart)."
+     },
+     "result": "pressed left left left left up up up up",
+     "buttons": 142,
+     "pos": [
+      15,
+      -20
+     ],
+     "map": 1
+    },
+    {
+     "call": 13,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "left",
+       "left",
+       "left",
+       "left",
+       "up"
+      ],
+      "note": "Heading to the door of the house at left (school house). Up one, left four, then up into the door."
+     },
+     "result": "pressed up left left left left up",
+     "buttons": 148,
+     "pos": [
+      14,
+      -22
+     ],
+     "map": 1
+    },
+    {
+     "call": 14,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "left",
+       "left",
+       "left",
+       "up",
+       "up"
+      ],
+      "note": "Door is below-left; go down 2, left 3, up into door."
+     },
+     "result": "pressed down down left left left up up",
+     "buttons": 154,
+     "pos": null,
+     "map": 43
+    },
+    {
+     "secs": 69.81056571006775
+    }
+   ]
+  },
+  {
+   "calls": 6,
+   "buttons": 95,
+   "claude_buttons": 28,
+   "nav_steps": 67,
+   "go_to": 1,
+   "go_to_arrived": 1,
+   "tokens": {
+    "input": 22,
+    "output": 2153,
+    "cache_read": 18031,
+    "cache_write": 7238
+   },
+   "cost": 0.0432752,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_city_south",
+      "note": "Starting trip north to Viridian City, then go to school house (NW of mart)."
+     },
+     "result": "arrived at viridian_city_south after 67 steps",
+     "buttons": 67,
+     "pos": [
+      11,
+      -1
+     ],
+     "map": 1
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Walking north from Viridian south entrance toward school (NW of mart)."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 73,
+     "pos": [
+      11,
+      -6
+     ],
+     "map": 1
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Sign blocking north; sidestepping right then north to find school house."
+     },
+     "result": "pressed right up up up",
+     "buttons": 77,
+     "pos": [
+      12,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Hedge line blocks north; gap at left (column 1). Going left 3 then up to get past hedge, then find school house NW of Mart."
+     },
+     "result": "pressed left left left up up up",
+     "buttons": 83,
+     "pos": [
+      9,
+      -11
+     ],
+     "map": 1
+    },
+    {
+     "call": 5,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Past hedge, west of Pokecenter. Continue north to find school house."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 89,
+     "pos": [
+      9,
+      -17
+     ],
+     "map": 1
+    },
+    {
+     "call": 6,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "right",
+       "right",
+       "up"
+      ],
+      "note": "Heading to the house door at top, going around the fence on the left side."
+     },
+     "result": "pressed up up up right right up",
+     "buttons": 95,
+     "pos": null,
+     "map": 43
+    },
+    {
+     "secs": 30.35099196434021
+    }
+   ]
+  },
+  {
+   "calls": 6,
+   "buttons": 137,
+   "claude_buttons": 17,
+   "nav_steps": 120,
+   "go_to": 3,
+   "go_to_arrived": 3,
+   "tokens": {
+    "input": 14,
+    "output": 1602,
+    "cache_read": 9262,
+    "cache_write": 6102
+   },
+   "cost": 0.0331554,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_city_south",
+      "note": "Start: Pallet Town. Heading to Viridian City south, then to school house (north-west of Mart)."
+     },
+     "result": "arrived at viridian_city_south after 67 steps",
+     "buttons": 67,
+     "pos": [
+      11,
+      -1
+     ],
+     "map": 1
+    },
+    {
+     "call": 2,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_city_west",
+      "note": "Screen looks like Route 1 corridor with trees; trying to continue to Viridian west, then find school house (NW of Mart)."
+     },
+     "result": "arrived at viridian_city_west after 28 steps",
+     "buttons": 95,
+     "pos": [
+      -1,
+      -15
+     ],
+     "map": 1
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "At viridian_city_west. Heading north to find school house (NW of Mart). Screen is odd/noisy."
+     },
+     "result": "pressed up up up up",
+     "buttons": 99,
+     "pos": [
+      -1,
+      -19
+     ],
+     "map": 1
+    },
+    {
+     "call": 4,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_mart_door",
+      "note": "Trees block north at west exit. Going to mart door, then head north/west to the school house."
+     },
+     "result": "arrived at viridian_mart_door after 25 steps",
+     "buttons": 124,
+     "pos": [
+      19,
+      -16
+     ],
+     "map": 1
+    },
+    {
+     "call": 5,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "At mart door. Heading left then up to find school house (NW of mart). Trees blocked north at west exit earlier."
+     },
+     "result": "pressed left left left left up up up up",
+     "buttons": 132,
+     "pos": [
+      15,
+      -20
+     ],
+     "map": 1
+    },
+    {
+     "call": 6,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "up",
+       "up"
+      ],
+      "note": "House with door visible to the left; walking to the door and entering (likely school house)."
+     },
+     "result": "pressed left left left left up up",
+     "buttons": 137,
+     "pos": null,
+     "map": 43
+    },
+    {
+     "secs": 26.381096124649048
+    }
+   ]
+  },
+  {
+   "calls": 7,
+   "buttons": 92,
+   "claude_buttons": 25,
+   "nav_steps": 67,
+   "go_to": 1,
+   "go_to_arrived": 1,
+   "tokens": {
+    "input": 24,
+    "output": 2330,
+    "cache_read": 19365,
+    "cache_write": 8733
+   },
+   "cost": 0.0490535,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_city_south",
+      "note": "Start: heading to Viridian City south via navigator, then go to school house in north-west."
+     },
+     "result": "arrived at viridian_city_south after 67 steps",
+     "buttons": 67,
+     "pos": [
+      11,
+      -1
+     ],
+     "map": 1
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen looks like tree-lined path. Walking up toward Viridian, then school house NW."
+     },
+     "result": "pressed up up up up up",
+     "buttons": 72,
+     "pos": [
+      11,
+      -6
+     ],
+     "map": 1
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Sign blocks north; sidestepping left and going up to find school house NW."
+     },
+     "result": "pressed left up up up",
+     "buttons": 76,
+     "pos": [
+      10,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Ledge row above; gap is one tile left. Going through the gap then north toward school house NW of Poke Mart."
+     },
+     "result": "pressed left up up up up",
+     "buttons": 81,
+     "pos": [
+      9,
+      -12
+     ],
+     "map": 1
+    },
+    {
+     "call": 5,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Past the ledge gap, heading north toward school house NW of Poke Mart."
+     },
+     "result": "pressed up up up up up",
+     "buttons": 86,
+     "pos": [
+      9,
+      -17
+     ],
+     "map": 1
+    },
+    {
+     "call": 6,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Going up past left end of fence, then right to door of house at top."
+     },
+     "result": "pressed up up up",
+     "buttons": 89,
+     "pos": [
+      9,
+      -20
+     ],
+     "map": 1
+    },
+    {
+     "call": 7,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Moving right 2 under door then up into school house."
+     },
+     "result": "pressed right right up up",
+     "buttons": 92,
+     "pos": null,
+     "map": 43
+    },
+    {
+     "secs": 33.46268010139465
+    }
+   ]
+  },
+  {
+   "calls": 11,
+   "buttons": 133,
+   "claude_buttons": 66,
+   "nav_steps": 67,
+   "go_to": 1,
+   "go_to_arrived": 1,
+   "tokens": {
+    "input": 36,
+    "output": 3427,
+    "cache_read": 28850,
+    "cache_write": 14604
+   },
+   "cost": 0.076622,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_city_south",
+      "note": "Start: heading to Viridian City, then find school house NW of Mart."
+     },
+     "result": "arrived at viridian_city_south after 67 steps",
+     "buttons": 67,
+     "pos": [
+      11,
+      -1
+     ],
+     "map": 1
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen looks like Route 1 still between tree rows; walking north to reach Viridian City, then find school NW of Mart."
+     },
+     "result": "pressed up up up up up up up up",
+     "buttons": 75,
+     "pos": [
+      11,
+      -6
+     ],
+     "map": 1
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Near sign in Viridian; heading to gap in tree row at top-left, then find school."
+     },
+     "result": "pressed left left left up up up up up",
+     "buttons": 83,
+     "pos": [
+      8,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Going up through gap in the ledge row; look for school house NW of Mart."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 89,
+     "pos": [
+      8,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 5,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing up past ledge row; look for school house NW of Mart (Mart at top right)."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 95,
+     "pos": [
+      8,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 6,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing up through gap in ledge row; school house is NW of Mart (Mart top right)."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 101,
+     "pos": [
+      8,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 7,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing up through ledge gap; school house is NW of Mart (Mart top right). Mart door visible top right."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 107,
+     "pos": [
+      8,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 8,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "right",
+       "right",
+       "right",
+       "right"
+      ],
+      "note": "Continuing north toward the school house, NW of Mart (Mart top right). Heading up then right."
+     },
+     "result": "pressed up up up up right right right right",
+     "buttons": 115,
+     "pos": [
+      12,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 9,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Tree line blocks; gap at left (col 1). Going left 3 then up toward school NW of Mart."
+     },
+     "result": "pressed left left left up up up up up",
+     "buttons": 123,
+     "pos": [
+      9,
+      -13
+     ],
+     "map": 1
+    },
+    {
+     "call": 10,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Heading up toward school NW of Mart."
+     },
+     "result": "pressed up up up up up",
+     "buttons": 128,
+     "pos": [
+      9,
+      -18
+     ],
+     "map": 1
+    },
+    {
+     "call": 11,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "right",
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "House door is up-right; trying to enter it (school?)."
+     },
+     "result": "pressed up up right right up up",
+     "buttons": 133,
+     "pos": null,
+     "map": 43
+    },
+    {
+     "secs": 49.73524880409241
+    }
+   ]
+  }
+ ]
+}

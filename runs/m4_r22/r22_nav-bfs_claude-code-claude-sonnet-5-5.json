@@ -1,0 +1,344 @@
+{
+ "args": {
+  "rom": "roms/red.gb",
+  "task": "r22",
+  "mode": "nav",
+  "legs": "bfs",
+  "ckpt": "runs/jepa_v5/latest.pt",
+  "brain": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "episodes": 5,
+  "max_calls": 40,
+  "max_buttons": 3000,
+  "max_cost": 50.0,
+  "out": "runs/m4_r22"
+ },
+ "episodes": [
+  {
+   "calls": 3,
+   "buttons": 130,
+   "claude_buttons": 1,
+   "nav_steps": 129,
+   "go_to": 2,
+   "go_to_arrived": 2,
+   "tokens": {
+    "input": 6,
+    "output": 383,
+    "cache_read": 4111,
+    "cache_write": 2553
+   },
+   "cost": 0.011046700000000001,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "route_22_north",
+      "note": "Step 1: heading to Route 22 north, then return to Viridian Pokecenter."
+     },
+     "result": "arrived at route_22_north after 49 steps",
+     "buttons": 49,
+     "pos": [
+      -29,
+      -24
+     ],
+     "map": 33
+    },
+    {
+     "call": 2,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_pokecenter_door",
+      "note": "Reached Route 22 north. Now heading to Pokecenter door, then press up to enter."
+     },
+     "result": "arrived at viridian_pokecenter_door after 80 steps",
+     "buttons": 129,
+     "pos": [
+      13,
+      -10
+     ],
+     "map": 1
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "At the Pokecenter door; pressing up to enter. Task done after entering."
+     },
+     "result": "pressed up",
+     "buttons": 130,
+     "pos": null,
+     "map": 41
+    },
+    {
+     "secs": 8.361430883407593
+    }
+   ]
+  },
+  {
+   "calls": 3,
+   "buttons": 130,
+   "claude_buttons": 1,
+   "nav_steps": 129,
+   "go_to": 2,
+   "go_to_arrived": 2,
+   "tokens": {
+    "input": 8,
+    "output": 475,
+    "cache_read": 6332,
+    "cache_write": 2684
+   },
+   "cost": 0.0127424,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "route_22_north",
+      "note": "Start: heading to Route 22 north, then back to Viridian Pokecenter."
+     },
+     "result": "arrived at route_22_north after 49 steps",
+     "buttons": 49,
+     "pos": [
+      -29,
+      -24
+     ],
+     "map": 33
+    },
+    {
+     "call": 2,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_pokecenter_door",
+      "note": "At route 22 north. Heading back to pokecenter door, then press up to enter."
+     },
+     "result": "arrived at viridian_pokecenter_door after 80 steps",
+     "buttons": 129,
+     "pos": [
+      13,
+      -10
+     ],
+     "map": 1
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "At pokecenter door; pressing up to enter. Task done after entering."
+     },
+     "result": "pressed up",
+     "buttons": 130,
+     "pos": null,
+     "map": 41
+    },
+    {
+     "secs": 9.419048309326172
+    }
+   ]
+  },
+  {
+   "calls": 3,
+   "buttons": 130,
+   "claude_buttons": 1,
+   "nav_steps": 129,
+   "go_to": 2,
+   "go_to_arrived": 2,
+   "tokens": {
+    "input": 8,
+    "output": 489,
+    "cache_read": 6330,
+    "cache_write": 2693
+   },
+   "cost": 0.0129045,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "route_22_north",
+      "note": "Heading to Route 22 north first, then back to Viridian Pokecenter."
+     },
+     "result": "arrived at route_22_north after 49 steps",
+     "buttons": 49,
+     "pos": [
+      -29,
+      -24
+     ],
+     "map": 33
+    },
+    {
+     "call": 2,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_pokecenter_door",
+      "note": "Reached Route 22 north. Now heading back to Pokecenter door, then press up to enter."
+     },
+     "result": "arrived at viridian_pokecenter_door after 80 steps",
+     "buttons": 129,
+     "pos": [
+      13,
+      -10
+     ],
+     "map": 1
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "At Pokecenter door; pressing up to enter. Task completes once inside."
+     },
+     "result": "pressed up",
+     "buttons": 130,
+     "pos": null,
+     "map": 41
+    },
+    {
+     "secs": 9.588388204574585
+    }
+   ]
+  },
+  {
+   "calls": 3,
+   "buttons": 130,
+   "claude_buttons": 1,
+   "nav_steps": 129,
+   "go_to": 2,
+   "go_to_arrived": 2,
+   "tokens": {
+    "input": 6,
+    "output": 377,
+    "cache_read": 4111,
+    "cache_write": 2552
+   },
+   "cost": 0.010984200000000001,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "route_22_north",
+      "note": "Starting: heading to route 22 north, then back to Viridian pokecenter."
+     },
+     "result": "arrived at route_22_north after 49 steps",
+     "buttons": 49,
+     "pos": [
+      -29,
+      -24
+     ],
+     "map": 33
+    },
+    {
+     "call": 2,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_pokecenter_door",
+      "note": "Reached route 22 north. Now heading back to pokecenter door, then press up to enter."
+     },
+     "result": "arrived at viridian_pokecenter_door after 80 steps",
+     "buttons": 129,
+     "pos": [
+      13,
+      -10
+     ],
+     "map": 1
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "At pokecenter door; pressing up to enter. Task done after entering."
+     },
+     "result": "pressed up",
+     "buttons": 130,
+     "pos": null,
+     "map": 41
+    },
+    {
+     "secs": 8.016225099563599
+    }
+   ]
+  },
+  {
+   "calls": 3,
+   "buttons": 130,
+   "claude_buttons": 1,
+   "nav_steps": 129,
+   "go_to": 2,
+   "go_to_arrived": 2,
+   "tokens": {
+    "input": 8,
+    "output": 482,
+    "cache_read": 6331,
+    "cache_write": 2689
+   },
+   "cost": 0.012824700000000001,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "route_22_north",
+      "note": "Step 1: go to Route 22 north, then return to Viridian pokecenter."
+     },
+     "result": "arrived at route_22_north after 49 steps",
+     "buttons": 49,
+     "pos": [
+      -29,
+      -24
+     ],
+     "map": 33
+    },
+    {
+     "call": 2,
+     "tool": "go_to",
+     "input": {
+      "place": "viridian_pokecenter_door",
+      "note": "Reached Route 22 north. Heading to Pokecenter door, then press up to enter."
+     },
+     "result": "arrived at viridian_pokecenter_door after 80 steps",
+     "buttons": 129,
+     "pos": [
+      13,
+      -10
+     ],
+     "map": 1
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "At Pokecenter door; pressing up to enter. Task final step."
+     },
+     "result": "pressed up",
+     "buttons": 130,
+     "pos": null,
+     "map": 41
+    },
+    {
+     "secs": 9.463518857955933
+    }
+   ]
+  }
+ ]
+}

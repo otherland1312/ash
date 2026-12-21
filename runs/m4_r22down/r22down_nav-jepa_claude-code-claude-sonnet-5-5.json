@@ -1,0 +1,199 @@
+{
+ "args": {
+  "rom": "roms/red.gb",
+  "task": "r22down",
+  "mode": "nav",
+  "legs": "jepa",
+  "ckpt": "runs/jepa_v5/latest.pt",
+  "brain": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "episodes": 5,
+  "max_calls": 40,
+  "max_buttons": 3000,
+  "max_cost": 50.0,
+  "out": "runs/m4_r22down"
+ },
+ "episodes": [
+  {
+   "calls": 1,
+   "buttons": 19,
+   "claude_buttons": 0,
+   "nav_steps": 19,
+   "go_to": 1,
+   "go_to_arrived": 0,
+   "tokens": {
+    "input": 2,
+    "output": 114,
+    "cache_read": 1143,
+    "cache_write": 1022
+   },
+   "cost": 0.0039276,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "route_22_west",
+      "note": "Heading to route_22_west from route_22_north."
+     },
+     "result": "stopped after 19 steps (task goal reached)",
+     "buttons": 19,
+     "pos": [
+      -38,
+      -14
+     ],
+     "map": 33
+    },
+    {
+     "secs": 2.8070077896118164
+    }
+   ]
+  },
+  {
+   "calls": 1,
+   "buttons": 19,
+   "claude_buttons": 0,
+   "nav_steps": 19,
+   "go_to": 1,
+   "go_to_arrived": 0,
+   "tokens": {
+    "input": 2,
+    "output": 132,
+    "cache_read": 1822,
+    "cache_write": 344
+   },
+   "cost": 0.0025484,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "route_22_west",
+      "note": "Goal: reach west part of narrow lower corridor of Route 22. Starting from upper sandy path."
+     },
+     "result": "stopped after 19 steps (task goal reached)",
+     "buttons": 19,
+     "pos": [
+      -38,
+      -14
+     ],
+     "map": 33
+    },
+    {
+     "secs": 3.088055372238159
+    }
+   ]
+  },
+  {
+   "calls": 1,
+   "buttons": 19,
+   "claude_buttons": 0,
+   "nav_steps": 19,
+   "go_to": 1,
+   "go_to_arrived": 0,
+   "tokens": {
+    "input": 2,
+    "output": 129,
+    "cache_read": 1822,
+    "cache_write": 345
+   },
+   "cost": 0.0025209,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "route_22_west",
+      "note": "Goal: reach west part of Route 22 lower corridor. Starting from upper sandy path."
+     },
+     "result": "stopped after 19 steps (task goal reached)",
+     "buttons": 19,
+     "pos": [
+      -38,
+      -14
+     ],
+     "map": 33
+    },
+    {
+     "secs": 2.9187679290771484
+    }
+   ]
+  },
+  {
+   "calls": 1,
+   "buttons": 19,
+   "claude_buttons": 0,
+   "nav_steps": 19,
+   "go_to": 1,
+   "go_to_arrived": 0,
+   "tokens": {
+    "input": 2,
+    "output": 118,
+    "cache_read": 1822,
+    "cache_write": 342
+   },
+   "cost": 0.0024034,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "route_22_west",
+      "note": "Heading to route_22_west via navigator from route_22_north."
+     },
+     "result": "stopped after 19 steps (task goal reached)",
+     "buttons": 19,
+     "pos": [
+      -38,
+      -14
+     ],
+     "map": 33
+    },
+    {
+     "secs": 2.7985682487487793
+    }
+   ]
+  },
+  {
+   "calls": 1,
+   "buttons": 19,
+   "claude_buttons": 0,
+   "nav_steps": 19,
+   "go_to": 1,
+   "go_to_arrived": 0,
+   "tokens": {
+    "input": 2,
+    "output": 117,
+    "cache_read": 1822,
+    "cache_write": 342
+   },
+   "cost": 0.0023934,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "go_to",
+     "input": {
+      "place": "route_22_west",
+      "note": "Turn 1: heading to route_22_west via navigator."
+     },
+     "result": "stopped after 19 steps (task goal reached)",
+     "buttons": 19,
+     "pos": [
+      -38,
+      -14
+     ],
+     "map": 33
+    },
+    {
+     "secs": 2.834810733795166
+    }
+   ]
+  }
+ ]
+}

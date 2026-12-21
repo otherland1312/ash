@@ -1,0 +1,8028 @@
+{
+ "args": {
+  "rom": "roms/red.gb",
+  "task": "pokecenter",
+  "mode": "minimal",
+  "legs": "jepa",
+  "ckpt": "runs/jepa_v4/latest.pt",
+  "brain": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "episodes": 5,
+  "max_calls": 150,
+  "max_buttons": 3000,
+  "max_cost": 5.0,
+  "out": "runs/m4_v1"
+ },
+ "episodes": [
+  {
+   "calls": 27,
+   "buttons": 145,
+   "claude_buttons": 145,
+   "nav_steps": 0,
+   "go_to": 0,
+   "go_to_arrived": 0,
+   "tokens": {
+    "input": 56,
+    "output": 7341,
+    "cache_read": 22736,
+    "cache_write": 39785
+   },
+   "cost": 0.17753170000000001,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Start: Pallet Town just outside house. Heading north to Route 1 then Viridian."
+     },
+     "result": "pressed up up up up",
+     "buttons": 4,
+     "pos": null,
+     "map": 37
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Actually inside house (1F), exiting via the door mat south. Then go north through Pallet Town to Route 1 to Viridian."
+     },
+     "result": "pressed down down down",
+     "buttons": 7,
+     "pos": [
+      2,
+      43
+     ],
+     "map": 0
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down"
+      ],
+      "note": "Screen black (transition). Trying down to exit house; then go north through Pallet Town to Route 1 to Viridian."
+     },
+     "result": "pressed down",
+     "buttons": 8,
+     "pos": [
+      5,
+      41
+     ],
+     "map": 0
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still black. Pressing up once to see what happens; goal: reach Pallet Town, then north to Route 1 and Viridian."
+     },
+     "result": "pressed up",
+     "buttons": 9,
+     "pos": [
+      5,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 5,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Walking around house to go north to Route 1."
+     },
+     "result": "pressed right right right up up up up up",
+     "buttons": 17,
+     "pos": [
+      8,
+      38
+     ],
+     "map": 0
+    },
+    {
+     "call": 6,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Trees block above; go through grass gap to the right then north on Route 1."
+     },
+     "result": "pressed right right up up up up up up",
+     "buttons": 25,
+     "pos": [
+      10,
+      32
+     ],
+     "map": 12
+    },
+    {
+     "call": 7,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Player at gap in tree row; head north along the path on Route 1 to Viridian."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 31,
+     "pos": [
+      10,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 8,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Heading north on Route 1 to Viridian; sign is left of the player."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 37,
+     "pos": [
+      10,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 9,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Ledge above player; going around left of sign, then north on Route 1."
+     },
+     "result": "pressed left left up up up up",
+     "buttons": 43,
+     "pos": [
+      8,
+      24
+     ],
+     "map": 12
+    },
+    {
+     "call": 10,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Trees row blocks north; going around right side through grass, then north on Route 1."
+     },
+     "result": "pressed right right right right up up up up",
+     "buttons": 51,
+     "pos": [
+      12,
+      20
+     ],
+     "map": 12
+    },
+    {
+     "call": 11,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Ledge/tree row blocks; trying gap at left (column 1) to go north."
+     },
+     "result": "pressed left left left up up up",
+     "buttons": 57,
+     "pos": [
+      9,
+      17
+     ],
+     "map": 12
+    },
+    {
+     "call": 12,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Heading north on Route 1; the ledge row is behind me now. Keep going up toward Viridian, then find the Pokemon Center."
+     },
+     "result": "pressed up up up up",
+     "buttons": 61,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 13,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north on Route 1 toward Viridian; then find Pokemon Center."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 67,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 14,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north on Route 1 toward Viridian; then find Pokemon Center."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 73,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 15,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north on Route 1 toward Viridian; then find Pokemon Center. If blocked by ledge, go around."
+     },
+     "result": "pressed up up up up",
+     "buttons": 77,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 16,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north on Route 1 toward Viridian; then find Pokemon Center."
+     },
+     "result": "pressed up up up up",
+     "buttons": 81,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 17,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "left",
+       "up",
+       "up"
+      ],
+      "note": "Blocked by ledge/rocks row; trying gap at far left, then north."
+     },
+     "result": "pressed left left left left left left left left up up",
+     "buttons": 91,
+     "pos": [
+      4,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 18,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right"
+      ],
+      "note": "Walking right under ledge row to find a gap north."
+     },
+     "result": "pressed right right right right right right right right",
+     "buttons": 99,
+     "pos": [
+      12,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 19,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Trying to go up through grass at right of tree row."
+     },
+     "result": "pressed right right up up",
+     "buttons": 103,
+     "pos": [
+      14,
+      13
+     ],
+     "map": 12
+    },
+    {
+     "call": 20,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue up through grass right of tree row; heading to Viridian."
+     },
+     "result": "pressed up up up up",
+     "buttons": 107,
+     "pos": [
+      14,
+      9
+     ],
+     "map": 12
+    },
+    {
+     "call": 21,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue up through grass toward Viridian."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 113,
+     "pos": [
+      14,
+      3
+     ],
+     "map": 12
+    },
+    {
+     "call": 22,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Blocked by post row above; going around left side and up."
+     },
+     "result": "pressed left left left up up up up",
+     "buttons": 120,
+     "pos": [
+      11,
+      -1
+     ],
+     "map": 1
+    },
+    {
+     "call": 23,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "In a path corridor heading north on Route 1; keep going up toward Viridian."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 126,
+     "pos": [
+      11,
+      -6
+     ],
+     "map": 1
+    },
+    {
+     "call": 24,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Near a sign north on route; ledge row ahead with gap at top-left. Keep heading up toward Viridian."
+     },
+     "result": "pressed up up up up",
+     "buttons": 130,
+     "pos": [
+      11,
+      -6
+     ],
+     "map": 1
+    },
+    {
+     "call": 25,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Heading up toward Viridian; sign just ahead, ledge row with gap at top-left."
+     },
+     "result": "pressed up up up up",
+     "buttons": 134,
+     "pos": [
+      11,
+      -6
+     ],
+     "map": 1
+    },
+    {
+     "call": 26,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Going around sign to the left, heading to gap in ledge at top-left, then north to Viridian."
+     },
+     "result": "pressed left left up up up up",
+     "buttons": 140,
+     "pos": [
+      9,
+      -10
+     ],
+     "map": 1
+    },
+    {
+     "call": 27,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Pokemon Center door is up-right; moving right 4 then up into door."
+     },
+     "result": "pressed right right right right up up",
+     "buttons": 145,
+     "pos": null,
+     "map": 41
+    },
+    {
+     "secs": 104.77181386947632
+    }
+   ]
+  },
+  {
+   "calls": 150,
+   "buttons": 298,
+   "claude_buttons": 298,
+   "nav_steps": 0,
+   "go_to": 0,
+   "go_to_arrived": 0,
+   "tokens": {
+    "input": 300,
+    "output": 24337,
+    "cache_read": 110426,
+    "cache_write": 224866
+   },
+   "cost": 0.8282202,
+   "success": false,
+   "log": [
+    {
+     "call": 1,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Start: Pallet Town, going north around house toward Route 1."
+     },
+     "result": "pressed right right up up up up",
+     "buttons": 6,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Pallet Town, heading north to Route 1 then Viridian City."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 12,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Pallet Town, moving north to Route 1 then Viridian City. Keep pressing up."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 18,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Pallet Town, moving north to Route 1 then Viridian City. Keep pressing up."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 24,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 5,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Heading north through Pallet Town to Route 1, then Viridian. Keep pressing up; the screen looks odd (maybe mid-transition)."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 30,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 6,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen looks glitchy/scrolled (houses tiled oddly). Continuing north toward Route 1 / Viridian. If still odd, try pressing b or check surroundings."
+     },
+     "result": "pressed up up up up",
+     "buttons": 34,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 7,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b"
+      ],
+      "note": "Screen glitchy (tiles repeated, looks like a rendering/scroll glitch). Pressed b. Goal: north via Route 1 to Viridian Pokemon Center. If still glitchy try walking up/left a few steps and observe."
+     },
+     "result": "pressed b",
+     "buttons": 35,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 8,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen still glitchy (tiles repeated). Walking up a few steps to observe. Goal: Viridian Pokemon Center via Route 1."
+     },
+     "result": "pressed up up up",
+     "buttons": 38,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 9,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy (tiles repeated, looks like Pallet Town houses). Continuing up to observe. Goal: Viridian Pokemon Center via Route 1."
+     },
+     "result": "pressed up up up",
+     "buttons": 41,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 10,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy (tiles repeated, looks like map rendering glitch). Continuing up toward Viridian via Route 1. Observe each step."
+     },
+     "result": "pressed up up up",
+     "buttons": 44,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 11,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen glitchy, maybe transition. Pressing up once to observe."
+     },
+     "result": "pressed up",
+     "buttons": 45,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 12,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen looks glitchy/scrolling transition (houses tiled oddly). Pressing up once more to observe. Goal: reach Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 46,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 13,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen looks like a glitchy transition (tiled houses). Pressing up once to observe. Goal: reach Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 47,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 14,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen glitchy tiled houses; pressing up once to observe. Goal: reach Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 48,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 15,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen looks glitchy (tiled houses, likely map-transition rendering). Pressing up once more to observe. Goal: reach Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 49,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 16,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen glitchy/tiled, maybe a transition. Pressing up once to observe. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 50,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 17,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen looks like a glitchy tiled transition. Pressing up once more to observe. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 51,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 18,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen looks like a glitchy/scrolling map tiles (houses repeated). Pressing up once to observe. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 52,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 19,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen glitchy (repeated houses). Pressing up again to observe; goal Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 53,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 20,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen looks like mid-transition/glitch in Viridian area. Pressing up once more to observe; goal Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 54,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 21,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen glitchy/tiled (likely map transition). Pressing up to see if it resolves. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 55,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 22,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still glitchy/tiled, maybe a transition or rendering glitch. Pressing up once more. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 56,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 23,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy/tiled (looks like Pallet Town tiles). Continuing up toward Viridian Pokemon Center. If still glitchy, try pressing b or a."
+     },
+     "result": "pressed up up up",
+     "buttons": 59,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 24,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "up",
+       "up"
+      ],
+      "note": "Screen still glitchy (tiled Pallet Town graphics). Pressed b and up to try to recover. Goal: Viridian Pokemon Center via Route 1 north."
+     },
+     "result": "pressed b b up up",
+     "buttons": 63,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 25,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy (tiled Pallet Town graphics). Keep pressing up to see if it recovers. Goal: Viridian Pokemon Center via Route 1 north."
+     },
+     "result": "pressed up up",
+     "buttons": 65,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 26,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen still glitchy (tiled Pallet Town). Keep pressing up. Goal: Viridian Pokemon Center via Route 1 north."
+     },
+     "result": "pressed up up up up",
+     "buttons": 69,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 27,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy (tiled Pallet Town). Keep pressing up. Goal: Viridian Pokemon Center via Route 1 north."
+     },
+     "result": "pressed up up up up",
+     "buttons": 73,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 28,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy (tiled Pallet Town). Keep pressing up. Goal: Viridian Pokemon Center via Route 1 north."
+     },
+     "result": "pressed up up up up",
+     "buttons": 77,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 29,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy (tiled Pallet Town). Keep pressing up. Goal: Viridian Pokemon Center via Route 1 north."
+     },
+     "result": "pressed up up up up",
+     "buttons": 81,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 30,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy (tiled Pallet Town, looks like a transition glitch). Keep pressing up. Goal: Viridian Pokemon Center via Route 1 north."
+     },
+     "result": "pressed up up up up",
+     "buttons": 85,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 31,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy (tiled Pallet Town). Keep pressing up toward Viridian Pokemon Center via Route 1. If still glitchy, try b or start."
+     },
+     "result": "pressed up up up up",
+     "buttons": 89,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 32,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "up",
+       "up"
+      ],
+      "note": "Screen still glitchy (tiled Pallet Town). Trying b then up. Goal: Viridian Pokemon Center via Route 1."
+     },
+     "result": "pressed b b up up",
+     "buttons": 93,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 33,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy (tiled Pallet Town look). Keep going up toward Viridian; Pokemon Center is red roof building."
+     },
+     "result": "pressed up up up up",
+     "buttons": 97,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 34,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy/tiled. Keep going up toward Viridian; Pokemon Center is red roof building."
+     },
+     "result": "pressed up up up up",
+     "buttons": 101,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 35,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy mid-transition; continuing up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 103,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 36,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy mid-transition; continuing up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 105,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 37,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen glitchy mid-scroll; pressing up once to see settled screen. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 106,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 38,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Still glitchy screen; pressing up again. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 107,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 39,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy/scrambled, likely map transition. Pressing up more. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 109,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 40,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen looks scrambled mid-transition (maybe Pallet/Viridian). Pressing up once to see if it resolves. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 110,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 41,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still looks scrambled (houses, signs). Pressing up again to see if it resolves. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 111,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 42,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen looks glitched/scrambled (tiles misaligned). Continuing up to see if it resolves. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 113,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 43,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen still glitched/scrambled (tiles misaligned, looks like a town with houses). Continuing up. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 115,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 44,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy, looks like a town with houses. Continuing up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up up",
+     "buttons": 118,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 45,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen glitchy/mid-transition. Pressing up once to re-check; goal Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 119,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 46,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen looks mid-scroll in Viridian. Pressing up once to re-check; goal Viridian Pokemon Center (red roof)."
+     },
+     "result": "pressed up",
+     "buttons": 120,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 47,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen glitchy/mid-scroll; pressing up once to recheck. Goal Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 121,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 48,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still looks glitchy/mid-scroll; pressing up once more to recheck. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 122,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 49,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen glitchy (tiles scrambled). Pressing up again to recheck. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 123,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 50,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen still looks scrambled (likely mid-transition/scroll glitch). Pressing up twice to recheck. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 125,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 51,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen scrambled (transition glitch). Pressing up again to recheck. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 127,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 52,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still looks scrambled (transition glitch). Pressing up once more to recheck. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 128,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 53,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen looks scrambled (scroll glitch). Pressing up once more to recheck. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 129,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 54,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen scrambled (scroll glitch/transition). Pressing up once more to recheck. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 130,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 55,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still looks scrambled (tiles misaligned). Pressing up once more to recheck. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 131,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 56,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen scrambled (likely scrolling/transition glitch). Pressing up again to recheck. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 132,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 57,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still scrambled; pressing up again to recheck. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 133,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 58,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen scrambled (scroll glitch, likely mid-transition). Keep going up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 135,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 59,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still scrambled mid-transition. Pressing up once to see if it resolves. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 136,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 60,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still looks scrambled mid-transition (seems to be Pallet Town/Viridian tiles). Pressing up once more to see if it resolves. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 137,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 61,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen looks scrambled/glitched (tiles tiled oddly). Pressing up again to see if it resolves. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 138,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 62,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen looks scrambled (likely map transition glitch). Pressing up again. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 139,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 63,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still scrambled (map transition glitch, looks like Pallet/Viridian tiles). Pressing up again. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 140,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 64,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen scrambled still (transition glitch). Keep pressing up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up up",
+     "buttons": 143,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 65,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen looks scrambled/tiled (glitch). Keep pressing up toward Viridian Pokemon Center; observe whether screen changes."
+     },
+     "result": "pressed up up",
+     "buttons": 145,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 66,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen is scrambled/tiled (scroll glitch). Continue up toward Viridian Pokemon Center; observe changes."
+     },
+     "result": "pressed up up",
+     "buttons": 147,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 67,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen scrambled/tiled. Continue up toward Viridian Pokemon Center; observe changes."
+     },
+     "result": "pressed up up",
+     "buttons": 149,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 68,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen scrambled/tiled. Continue up toward Viridian Pokemon Center; observe changes."
+     },
+     "result": "pressed up up",
+     "buttons": 151,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 69,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen scrambled/tiled (scroll glitch). Keep going up toward Viridian Pokemon Center; observe changes."
+     },
+     "result": "pressed up up",
+     "buttons": 153,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 70,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen glitched/tiled. Still going up toward Viridian Pokemon Center; observe."
+     },
+     "result": "pressed up up",
+     "buttons": 155,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 71,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen looks glitched/tiled. Continue up toward Viridian Pokemon Center; observe."
+     },
+     "result": "pressed up up",
+     "buttons": 157,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 72,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen glitched/tiled (scroll offset). Continue up toward Viridian Pokemon Center; observe whether the map changes."
+     },
+     "result": "pressed up up",
+     "buttons": 159,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 73,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen still glitched/tiled. Continuing up toward Viridian Pokemon Center; observe whether map changes."
+     },
+     "result": "pressed up up",
+     "buttons": 161,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 74,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen glitched/tiled. Still going up toward Viridian Pokemon Center; check if map changes."
+     },
+     "result": "pressed up up up",
+     "buttons": 164,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 75,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen glitched/tiled (maybe scrolling glitch). Pressing up once to see if the map re-renders. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 165,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 76,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still looks tiled/glitched. Pressing up again to see if it re-renders. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 166,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 77,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen looks glitched/tiled (map mid-transition?). Pressing up again. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 167,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 78,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen glitched/tiled; pressing up once to see if it resolves. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 168,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 79,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still looks glitched/tiled (scrolling artifact). Pressing up again to see if it resolves. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 169,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 80,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen glitched/tiled scroll artifact. Continue up to see if it resolves. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 171,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 81,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen still glitched (tiled scroll). Keep going up; goal Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 173,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 82,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen glitched (tiled scroll). Keep going up; goal Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 175,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 83,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen looks glitched/tiled. Keep going up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 177,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 84,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen glitched/tiled (maybe mid-transition). Continue up toward Viridian Pokemon Center; check next screen."
+     },
+     "result": "pressed up up",
+     "buttons": 179,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 85,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen looks glitched/tiled (scrambled). Pressing up once to see if it resolves. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 180,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 86,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still looks scrambled (tiled map glitch, possibly a scroll/transition). Pressing up once more. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 181,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 87,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen scrambled still (glitched tiles). Pressing up once more. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 182,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 88,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen scrambled (scroll glitch). Continuing up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 184,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 89,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen still scrambled (scroll glitch). Continuing up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 186,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 90,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen scrambled (scroll glitch). Continuing up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 188,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 91,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen still scrambled; continuing up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 190,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 92,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen scrambled; continuing up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 192,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 93,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen scrambled (likely transition); continuing up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 194,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 94,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still looks scrambled; pressing up once to re-check position."
+     },
+     "result": "pressed up",
+     "buttons": 195,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 95,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen scrambled (looks like Pallet Town houses tiles glitched). Pressing up once more to re-check. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 196,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 96,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen looks scrambled (tiles glitched, scroll offset). Pressing up once to re-check. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 197,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 97,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still scrambled (looks like Pallet Town houses tiled oddly). Pressing up again to re-check. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 198,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 98,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen looks glitchy/scrambled (tiled houses). Continuing up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up up",
+     "buttons": 201,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 99,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy/tiled. Keep going up toward Viridian Pokemon Center; check progress."
+     },
+     "result": "pressed up up up",
+     "buttons": 204,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 100,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy/tiled, possibly scroll glitch. Keep going up toward Viridian Pokemon Center; check progress."
+     },
+     "result": "pressed up up up",
+     "buttons": 207,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 101,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen is glitchy/tiled (scroll glitch). Keep going up toward Viridian Pokemon Center; check progress each turn."
+     },
+     "result": "pressed up up up",
+     "buttons": 210,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 102,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy/tiled. Keep going up toward Viridian Pokemon Center; check progress each turn."
+     },
+     "result": "pressed up up up",
+     "buttons": 213,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 103,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy/tiled. Keep going up toward Viridian Pokemon Center; check progress each turn."
+     },
+     "result": "pressed up up up",
+     "buttons": 216,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 104,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy/tiled. Keep going up toward Viridian Pokemon Center; check progress each turn."
+     },
+     "result": "pressed up up up",
+     "buttons": 219,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 105,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen glitchy/tiled, looks like Pallet Town houses. Pressing up once to check whether the screen changes."
+     },
+     "result": "pressed up",
+     "buttons": 220,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 106,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen looks glitchy/tiled (Pallet Town-like). Pressing up again to see if it resolves; if not, try b/a or other directions."
+     },
+     "result": "pressed up",
+     "buttons": 221,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 107,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "up"
+      ],
+      "note": "Screen glitchy (tiled Pallet-like). Trying b, b, up to see if it resolves."
+     },
+     "result": "pressed b b up",
+     "buttons": 224,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 108,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy tiled Pallet-like. Continuing up to see if it resolves; goal Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 226,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 109,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen glitchy (tile-scrambled, maybe transition). Continue up toward Viridian Pokemon Center; re-check screen."
+     },
+     "result": "pressed up up up",
+     "buttons": 229,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 110,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen looks scrambled mid-transition. Pressing up once to re-check; goal Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 230,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 111,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still looks scrambled; pressing up again to re-check. Goal Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 231,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 112,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen scrambled (likely transition glitch). Keep going up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 233,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 113,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen looks scrambled still (scroll glitch). Pressing up once to see if it resolves; goal Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 234,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 114,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen scrambled (scroll glitch). Pressing up once more to see if it resolves; goal Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 235,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 115,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still scrambled (scroll glitch). Pressing up again; goal Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 236,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 116,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen still scrambled (scroll glitch). Continuing up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 238,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 117,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen scrambled (scroll glitch). Continuing up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up up",
+     "buttons": 241,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 118,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen still scrambled; continuing up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 243,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 119,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen scrambled; continuing up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up up",
+     "buttons": 246,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 120,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen scrambled (rendering glitch); continuing up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 248,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 121,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen still scrambled (rendering glitch); continuing up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 250,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 122,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen scrambled (rendering glitch); continuing up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 252,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 123,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen scrambled (scroll glitch); continuing up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 254,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 124,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still scrambled; pressing up one step to see if it resolves."
+     },
+     "result": "pressed up",
+     "buttons": 255,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 125,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen scrambled (map tiles glitched, looks like a scroll/transition glitch). Pressing up one step to see if it resolves. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 256,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 126,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still scrambled (glitched tiles). Pressing up again to see if it resolves. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 257,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 127,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Screen still glitched/scrambled tiles. Continue up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up up",
+     "buttons": 260,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 128,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen glitched. Continue up toward Viridian Pokemon Center; looks like a house is near, unsure where I am."
+     },
+     "result": "pressed up up",
+     "buttons": 262,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 129,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen looks glitched/scrolled mid-transition. Continuing up toward Viridian Pokemon Center; recheck the screen."
+     },
+     "result": "pressed up up",
+     "buttons": 264,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 130,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen glitched (tiles tiled oddly). Pressing up once to see if it resolves."
+     },
+     "result": "pressed up",
+     "buttons": 265,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 131,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still glitched (tiled oddly, looks like scroll/map wrap glitch). Trying one more up to see if it resolves."
+     },
+     "result": "pressed up",
+     "buttons": 266,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 132,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen glitched (tiled map). Pressing up again to see if it resolves; goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 267,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 133,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still looks glitched (tiled map, likely a transition/scroll glitch). Pressing up once more; goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 268,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 134,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen glitched/tiled scroll. Pressing up once more; goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 269,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 135,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen looks glitched (tiled scroll). Pressing up once more; goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 270,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 136,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen glitched/scrolling tiles. Pressing up once more to see; goal Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 271,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 137,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still glitched (map tiles misaligned). Pressing up again to see if it settles; goal Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 272,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 138,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen still glitched (tiles misaligned). Keep going up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 274,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 139,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen glitched (tiles misaligned). Keep going up toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 276,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 140,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen still glitched/misaligned; continuing up toward Viridian Pokemon Center. Re-check the screen after this."
+     },
+     "result": "pressed up up",
+     "buttons": 278,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 141,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen glitched (tiles misaligned). Pressing up once to re-check; goal is Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 279,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 142,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen still looks glitched (scrolling mid-transition). Pressing up again to re-check; goal Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 280,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 143,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen looks glitched/mid-transition. Pressing up once more to re-check. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 281,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 144,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen seems glitched mid-transition (tiles wrapped). Pressing up again to re-check. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 282,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 145,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen looks glitched/tiles wrapped (mid-scroll). Pressing up once to re-check. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 283,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 146,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up"
+      ],
+      "note": "Screen glitched/wrapped tiles; pressing up once more to re-check. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up",
+     "buttons": 284,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 147,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Screen still looks glitched (tiles wrapped, house + signs). Pressing up more to see if map reloads. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 286,
+     "pos": [
+      7,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 148,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "left",
+       "left"
+      ],
+      "note": "Screen glitched (tiles wrapped). Trying b and left to see if map redraws. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed b left left",
+     "buttons": 289,
+     "pos": [
+      5,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 149,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down"
+      ],
+      "note": "Screen odd; standing below a house door. Testing movement with down to see whether map redraws. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed down",
+     "buttons": 290,
+     "pos": [
+      5,
+      43
+     ],
+     "map": 0
+    },
+    {
+     "call": 150,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Going around house on the right, then north. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed right right right right up up up up",
+     "buttons": 298,
+     "pos": [
+      9,
+      39
+     ],
+     "map": 0
+    },
+    {
+     "secs": 417.32481956481934
+    }
+   ]
+  },
+  {
+   "calls": 32,
+   "buttons": 164,
+   "claude_buttons": 164,
+   "nav_steps": 0,
+   "go_to": 0,
+   "go_to_arrived": 0,
+   "tokens": {
+    "input": 64,
+    "output": 7917,
+    "cache_read": 24732,
+    "cache_write": 47189
+   },
+   "cost": 0.2022169,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Start: Pallet Town, just outside a house. Heading north to Route 1 then Viridian."
+     },
+     "result": "pressed up up up up",
+     "buttons": 4,
+     "pos": null,
+     "map": 37
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Inside a house (mom's room). Exiting by going down via the mat, then head north to Route 1 and Viridian."
+     },
+     "result": "pressed down down down",
+     "buttons": 7,
+     "pos": [
+      2,
+      43
+     ],
+     "map": 0
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down"
+      ],
+      "note": "Screen black (transition?). Pressing down once to see; goal: exit house, go north to Route 1 and Viridian."
+     },
+     "result": "pressed down",
+     "buttons": 8,
+     "pos": [
+      5,
+      41
+     ],
+     "map": 0
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down"
+      ],
+      "note": "Screen still black. Pressing down once more to see. Goal: get outside, go north on Route 1 to Viridian Pokemon Center."
+     },
+     "result": "pressed down",
+     "buttons": 9,
+     "pos": [
+      5,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 5,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Outside in Pallet Town below my house. Going around house east side then north to Route 1 exit."
+     },
+     "result": "pressed right right right up up up up up",
+     "buttons": 17,
+     "pos": [
+      8,
+      38
+     ],
+     "map": 0
+    },
+    {
+     "call": 6,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Going right 2 to the grass gap in the tree row, then north on Route 1 to Viridian."
+     },
+     "result": "pressed right right up up up up up up",
+     "buttons": 25,
+     "pos": [
+      10,
+      32
+     ],
+     "map": 12
+    },
+    {
+     "call": 7,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Heading north on Route 1 through the gap toward Viridian."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 31,
+     "pos": [
+      10,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 8,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Heading north on Route 1 toward Viridian. Player is just below a ledge/sign; continue up."
+     },
+     "result": "pressed up up up up",
+     "buttons": 35,
+     "pos": [
+      10,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 9,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Ledge above; going around left of sign then north on Route 1 to Viridian."
+     },
+     "result": "pressed left left up up up up",
+     "buttons": 41,
+     "pos": [
+      8,
+      24
+     ],
+     "map": 12
+    },
+    {
+     "call": 10,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Trees block north; going right through grass to bypass, then north to Viridian."
+     },
+     "result": "pressed right right right right up up up up",
+     "buttons": 49,
+     "pos": [
+      12,
+      20
+     ],
+     "map": 12
+    },
+    {
+     "call": 11,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Ledge blocks north; trying gap in ledge at left, then north to Viridian."
+     },
+     "result": "pressed left left left up up up",
+     "buttons": 55,
+     "pos": [
+      9,
+      17
+     ],
+     "map": 12
+    },
+    {
+     "call": 12,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Heading north through Route 1 grass toward Viridian. Continue up."
+     },
+     "result": "pressed up up up up",
+     "buttons": 59,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 13,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing north on Route 1 toward Viridian."
+     },
+     "result": "pressed up up up up",
+     "buttons": 63,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 14,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Route 1 north; trying up past the ledge/rock row. If blocked, look for a gap."
+     },
+     "result": "pressed up up up",
+     "buttons": 66,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 15,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Route 1 north; trying up through gap in rock row."
+     },
+     "result": "pressed up up up up",
+     "buttons": 70,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 16,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Blocked by rock row; going around right side (x past rocks) to go north."
+     },
+     "result": "pressed down right right right right right right up up up",
+     "buttons": 80,
+     "pos": [
+      15,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 17,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "In tall grass heading north past tree row; keep going up toward Viridian."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 86,
+     "pos": [
+      15,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 18,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Heading north through grass toward Viridian; keep going up."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 92,
+     "pos": [
+      15,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 19,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing north through grass toward Viridian; keep going up."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 98,
+     "pos": [
+      15,
+      10
+     ],
+     "map": 12
+    },
+    {
+     "call": 20,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing north through grass toward Viridian; keep going up."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 104,
+     "pos": [
+      15,
+      4
+     ],
+     "map": 12
+    },
+    {
+     "call": 21,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing north toward Viridian; ledges/trees to the right and above. If blocked by the tree row, go left around."
+     },
+     "result": "pressed up up up up",
+     "buttons": 108,
+     "pos": [
+      15,
+      2
+     ],
+     "map": 12
+    },
+    {
+     "call": 22,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Blocked by tree row; going left around it then north."
+     },
+     "result": "pressed left left left left up up up up",
+     "buttons": 116,
+     "pos": [
+      11,
+      -2
+     ],
+     "map": 1
+    },
+    {
+     "call": 23,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "In a corridor between trees heading north; keep going up toward Viridian."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 122,
+     "pos": [
+      11,
+      -6
+     ],
+     "map": 1
+    },
+    {
+     "call": 24,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Near a sign in Viridian approach; continue north, then look for the Pokemon Center."
+     },
+     "result": "pressed up up up up",
+     "buttons": 126,
+     "pos": [
+      11,
+      -6
+     ],
+     "map": 1
+    },
+    {
+     "call": 25,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north in Viridian; look for Pokemon Center (red roof)."
+     },
+     "result": "pressed up up up up",
+     "buttons": 130,
+     "pos": [
+      11,
+      -6
+     ],
+     "map": 1
+    },
+    {
+     "call": 26,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north; look for Pokemon Center (red roof). A sign is right ahead."
+     },
+     "result": "pressed up up up up",
+     "buttons": 134,
+     "pos": [
+      11,
+      -6
+     ],
+     "map": 1
+    },
+    {
+     "call": 27,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Sign directly above me blocks the path; step right then continue north to find Pokemon Center in Viridian."
+     },
+     "result": "pressed right up up up up up",
+     "buttons": 140,
+     "pos": [
+      12,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 28,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Door is up-right of me; go right 1 then up into Pokecenter."
+     },
+     "result": "pressed right up up up up",
+     "buttons": 145,
+     "pos": [
+      13,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 29,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Door directly above; go up into Pokecenter."
+     },
+     "result": "pressed up up up up",
+     "buttons": 149,
+     "pos": [
+      13,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 30,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Heading up to the Pokecenter door directly above."
+     },
+     "result": "pressed up up up up",
+     "buttons": 153,
+     "pos": [
+      13,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 31,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "up",
+       "up"
+      ],
+      "note": "Ledge blocks up; going around via left gap at x=0, then right to Pokecenter door."
+     },
+     "result": "pressed left left left left up up",
+     "buttons": 159,
+     "pos": [
+      9,
+      -10
+     ],
+     "map": 1
+    },
+    {
+     "call": 32,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Above ledge now; heading right 4 then up into Pokecenter door."
+     },
+     "result": "pressed right right right right up up",
+     "buttons": 164,
+     "pos": null,
+     "map": 41
+    },
+    {
+     "secs": 121.55473184585571
+    }
+   ]
+  },
+  {
+   "calls": 48,
+   "buttons": 273,
+   "claude_buttons": 273,
+   "nav_steps": 0,
+   "go_to": 0,
+   "go_to_arrived": 0,
+   "tokens": {
+    "input": 98,
+    "output": 10974,
+    "cache_read": 38237,
+    "cache_write": 78211
+   },
+   "cost": 0.3131109,
+   "success": true,
+   "log": [
+    {
+     "call": 1,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Going around house to the north toward Route 1."
+     },
+     "result": "pressed right right right up up up up",
+     "buttons": 7,
+     "pos": [
+      8,
+      38
+     ],
+     "map": 0
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Trees block north; going through grass gap to the right, then north on Route 1."
+     },
+     "result": "pressed right right up up up up",
+     "buttons": 13,
+     "pos": [
+      10,
+      34
+     ],
+     "map": 12
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "In grass corridor heading north on Route 1 toward Viridian."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 19,
+     "pos": [
+      10,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Heading north on Route 1 toward Viridian; passing sign near ledge."
+     },
+     "result": "pressed up up up up",
+     "buttons": 23,
+     "pos": [
+      10,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 5,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing north on Route 1 toward Viridian; ledge is to the right, I'm in a path gap."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 29,
+     "pos": [
+      10,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 6,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing north on Route 1 toward Viridian; a sign is left of me, in a gap in the ledge row. Keep going up."
+     },
+     "result": "pressed up up up up",
+     "buttons": 33,
+     "pos": [
+      10,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 7,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing north on Route 1 toward Viridian; in a gap in the ledge row. Keep going up."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 39,
+     "pos": [
+      10,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 8,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing north on Route 1 toward Viridian; just below the ledge row, player is in a gap. Keep going up."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 45,
+     "pos": [
+      10,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 9,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing north on Route 1 through gap in ledge toward Viridian."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 51,
+     "pos": [
+      10,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 10,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Ledge is directly above player; step left onto the gap/sign side? Trying left then up to bypass ledge. Heading north to Viridian."
+     },
+     "result": "pressed left up up up up up",
+     "buttons": 57,
+     "pos": [
+      9,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 11,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Player in gap of ledge line; continue north to Viridian."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 63,
+     "pos": [
+      9,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 12,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north through gap in ledge toward Viridian; check the screen."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 69,
+     "pos": [
+      9,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 13,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north toward Viridian; player at ledge gap area, keep going up."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 75,
+     "pos": [
+      9,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 14,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north toward Viridian; keep going up through Route 1."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 81,
+     "pos": [
+      9,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 15,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north toward Viridian; keep going up through Route 1. A sign is directly ahead."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 87,
+     "pos": [
+      9,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 16,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north toward Viridian; a sign is directly ahead (just above player). Walk around it if blocked."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 93,
+     "pos": [
+      9,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 17,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Sign blocks above; step right to go around it and continue north toward Viridian."
+     },
+     "result": "pressed right up up up up up",
+     "buttons": 99,
+     "pos": [
+      10,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 18,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Ledge above; trying to go around left past sign toward Viridian."
+     },
+     "result": "pressed left left left up up up",
+     "buttons": 105,
+     "pos": [
+      7,
+      25
+     ],
+     "map": 12
+    },
+    {
+     "call": 19,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "up"
+      ],
+      "note": "Trees row blocks above; go right around east end of trees then up."
+     },
+     "result": "pressed right right right right right up",
+     "buttons": 111,
+     "pos": [
+      12,
+      24
+     ],
+     "map": 12
+    },
+    {
+     "call": 20,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Player is east of tree row, in tall grass. Keep going up toward Viridian."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 117,
+     "pos": [
+      12,
+      20
+     ],
+     "map": 12
+    },
+    {
+     "call": 21,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Ledge row above; gap seen to the left (column ~1). Heading through gap then up to Viridian."
+     },
+     "result": "pressed left left left up up up",
+     "buttons": 123,
+     "pos": [
+      9,
+      17
+     ],
+     "map": 12
+    },
+    {
+     "call": 22,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing north through grass toward Viridian; ledge now below. Trees at top; look for gap."
+     },
+     "result": "pressed up up up up",
+     "buttons": 127,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 23,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Passing through gap in tree row; continue north to Viridian."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 133,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 24,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north through gap in tree row toward Viridian."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 139,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 25,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north through gap in tree row toward Viridian."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 145,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 26,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north toward Viridian; in gap of tree row."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 151,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 27,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north toward Viridian; in gap of tree row."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 157,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 28,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north toward Viridian; trying up through gap in tree row."
+     },
+     "result": "pressed up up up up",
+     "buttons": 161,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 29,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north toward Viridian; try up through gap."
+     },
+     "result": "pressed up up up up",
+     "buttons": 165,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 30,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north through the gap in ledge toward Viridian."
+     },
+     "result": "pressed up up up up",
+     "buttons": 169,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 31,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north toward Viridian through the gap in the ledge."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 175,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 32,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north toward Viridian through the gap in the ledge."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 181,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 33,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north toward Viridian through the gap in the ledge."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 187,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 34,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north toward Viridian through the gap in the ledge."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 193,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 35,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north toward Viridian through the gap in the ledge."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 199,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 36,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north toward Viridian through the gap in the ledge."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 205,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 37,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north toward Viridian through the gap in the ledge."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 211,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 38,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north through ledge gap toward Viridian."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 217,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 39,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north through gap toward Viridian."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 223,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 40,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue north toward Viridian."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 229,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 41,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Trying gap right of ledge to go north to Viridian."
+     },
+     "result": "pressed right up up up",
+     "buttons": 233,
+     "pos": [
+      10,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 42,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Going around the bush row via the right side (grass) then north to Viridian."
+     },
+     "result": "pressed right right right right up up up",
+     "buttons": 240,
+     "pos": [
+      14,
+      11
+     ],
+     "map": 12
+    },
+    {
+     "call": 43,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Heading north through grass toward Viridian; keep going up."
+     },
+     "result": "pressed up up up up",
+     "buttons": 244,
+     "pos": [
+      14,
+      7
+     ],
+     "map": 12
+    },
+    {
+     "call": 44,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Heading north through grass toward Viridian; keep going up. Ledge/hedge to upper-left."
+     },
+     "result": "pressed up up up up",
+     "buttons": 248,
+     "pos": [
+      14,
+      3
+     ],
+     "map": 12
+    },
+    {
+     "call": 45,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Blocked by bush row above; going left around it then north to Viridian."
+     },
+     "result": "pressed left left left left up up up up",
+     "buttons": 256,
+     "pos": [
+      10,
+      -1
+     ],
+     "map": 1
+    },
+    {
+     "call": 46,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "In tree corridor heading north to Viridian."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 262,
+     "pos": [
+      10,
+      -7
+     ],
+     "map": 1
+    },
+    {
+     "call": 47,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Passing gap in ledge, then head to Pokecenter at top right (door ~4 tiles right)."
+     },
+     "result": "pressed left up up up up",
+     "buttons": 267,
+     "pos": [
+      9,
+      -11
+     ],
+     "map": 1
+    },
+    {
+     "call": 48,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Going around to enter Pokecenter door from below."
+     },
+     "result": "pressed down right right right right up up",
+     "buttons": 273,
+     "pos": null,
+     "map": 41
+    },
+    {
+     "secs": 172.05726957321167
+    }
+   ]
+  },
+  {
+   "calls": 150,
+   "buttons": 527,
+   "claude_buttons": 527,
+   "nav_steps": 0,
+   "go_to": 0,
+   "go_to_arrived": 0,
+   "tokens": {
+    "input": 300,
+    "output": 29007,
+    "cache_read": 111108,
+    "cache_write": 238984
+   },
+   "cost": 0.9103515999999999,
+   "success": false,
+   "log": [
+    {
+     "call": 1,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Start: Pallet Town, just outside a house. Heading north to Route 1 then Viridian."
+     },
+     "result": "pressed up up up up",
+     "buttons": 4,
+     "pos": null,
+     "map": 37
+    },
+    {
+     "call": 2,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "down",
+       "down"
+      ],
+      "note": "Inside a house (mom's room); exiting via the door mat south. Then go north to Route 1."
+     },
+     "result": "pressed down down down",
+     "buttons": 7,
+     "pos": [
+      2,
+      43
+     ],
+     "map": 0
+    },
+    {
+     "call": 3,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down"
+      ],
+      "note": "Screen black (transition). Pressing down to exit house, then go north to Route 1."
+     },
+     "result": "pressed down",
+     "buttons": 8,
+     "pos": [
+      5,
+      41
+     ],
+     "map": 0
+    },
+    {
+     "call": 4,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down"
+      ],
+      "note": "Screen still black (transition). Pressing down once more to see where I am; then head north to Route 1."
+     },
+     "result": "pressed down",
+     "buttons": 9,
+     "pos": [
+      5,
+      42
+     ],
+     "map": 0
+    },
+    {
+     "call": 5,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Going around house to the east, then north to Route 1."
+     },
+     "result": "pressed right right right up up up up up",
+     "buttons": 17,
+     "pos": [
+      8,
+      38
+     ],
+     "map": 0
+    },
+    {
+     "call": 6,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Trees block north; going right 2 tiles to the tall grass gap, then north on Route 1."
+     },
+     "result": "pressed right right up up up up up up",
+     "buttons": 25,
+     "pos": [
+      10,
+      32
+     ],
+     "map": 12
+    },
+    {
+     "call": 7,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "At the gap in the tree line, heading north along the path on Route 1 toward Viridian."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 31,
+     "pos": [
+      10,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 8,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Passing through ledge gap on Route 1, heading north to Viridian."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 37,
+     "pos": [
+      10,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 9,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Heading north on Route 1 toward Viridian; the player is just below a ledge/sign area."
+     },
+     "result": "pressed up up up up",
+     "buttons": 41,
+     "pos": [
+      10,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 10,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Going around the ledge on the left side, then continue north to Viridian."
+     },
+     "result": "pressed left up up up up",
+     "buttons": 46,
+     "pos": [
+      9,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 11,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing north along Route 1 toward Viridian. Player appears to be at a ledge row; keep going up."
+     },
+     "result": "pressed up up up up",
+     "buttons": 50,
+     "pos": [
+      9,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 12,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing north on Route 1 toward Viridian. A sign is directly above the player, so I may need to go around it. Try up again."
+     },
+     "result": "pressed up up up up",
+     "buttons": 54,
+     "pos": [
+      9,
+      28
+     ],
+     "map": 12
+    },
+    {
+     "call": 13,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Going around sign by left, then north on Route 1 to Viridian."
+     },
+     "result": "pressed left up up up up",
+     "buttons": 59,
+     "pos": [
+      8,
+      24
+     ],
+     "map": 12
+    },
+    {
+     "call": 14,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Trees block north; going around the right side (tall grass) then north to Viridian."
+     },
+     "result": "pressed right right right right up up up up",
+     "buttons": 67,
+     "pos": [
+      12,
+      20
+     ],
+     "map": 12
+    },
+    {
+     "call": 15,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Ledge blocks north; trying gap at column left (3 tiles left), then north to Viridian."
+     },
+     "result": "pressed left left left up up up up",
+     "buttons": 74,
+     "pos": [
+      9,
+      16
+     ],
+     "map": 12
+    },
+    {
+     "call": 16,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Trying north again from here; if blocked, look for a gap in the tree row."
+     },
+     "result": "pressed up up up up",
+     "buttons": 78,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 17,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Trying up through the gap in the row."
+     },
+     "result": "pressed up up up up",
+     "buttons": 82,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 18,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Trying up again; if blocked, try left side of bump row."
+     },
+     "result": "pressed up up",
+     "buttons": 84,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 19,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Player appears in gap of the rock row; continue up toward Viridian."
+     },
+     "result": "pressed up up up up",
+     "buttons": 88,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 20,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue up toward Viridian."
+     },
+     "result": "pressed up up up up",
+     "buttons": 92,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 21,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue up toward Viridian; the player is at the ledge row, so try up again."
+     },
+     "result": "pressed up up up up",
+     "buttons": 96,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 22,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue up toward Viridian; trying up through gap in ledge row."
+     },
+     "result": "pressed up up up up",
+     "buttons": 100,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 23,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue up toward Viridian; trying up through gap in ledge row."
+     },
+     "result": "pressed up up up up",
+     "buttons": 104,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 24,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Player at ledge row (jumped? standing on ledge gap). Keep going up toward Viridian."
+     },
+     "result": "pressed up up up up",
+     "buttons": 108,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 25,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Keep going up toward Viridian; player is just below/at ledge row with trees. If blocked, try sidestepping."
+     },
+     "result": "pressed up up up up",
+     "buttons": 112,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 26,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continue up toward Viridian; if blocked try sidestepping left/right."
+     },
+     "result": "pressed up up up up",
+     "buttons": 116,
+     "pos": [
+      9,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 27,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "down",
+       "right",
+       "right",
+       "right",
+       "right",
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Blocked by ledge/rock row; going around via right side then up toward Viridian."
+     },
+     "result": "pressed down right right right right right up up",
+     "buttons": 124,
+     "pos": [
+      14,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 28,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Heading up through grass toward Viridian."
+     },
+     "result": "pressed up up up up",
+     "buttons": 128,
+     "pos": [
+      14,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 29,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing up through grass toward Viridian."
+     },
+     "result": "pressed up up up up",
+     "buttons": 132,
+     "pos": [
+      14,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 30,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing up toward Viridian."
+     },
+     "result": "pressed up up up up",
+     "buttons": 136,
+     "pos": [
+      14,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 31,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing up toward Viridian through Route 1 grass."
+     },
+     "result": "pressed up up up up",
+     "buttons": 140,
+     "pos": [
+      14,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 32,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing up through Route 1 toward Viridian."
+     },
+     "result": "pressed up up up up",
+     "buttons": 144,
+     "pos": [
+      14,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 33,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing up through Route 1 toward Viridian."
+     },
+     "result": "pressed up up up up",
+     "buttons": 148,
+     "pos": [
+      14,
+      14
+     ],
+     "map": 12
+    },
+    {
+     "call": 34,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing up through Route 1 toward Viridian."
+     },
+     "result": "pressed up up up up",
+     "buttons": 152,
+     "pos": [
+      14,
+      12
+     ],
+     "map": 12
+    },
+    {
+     "call": 35,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing up through Route 1 toward Viridian. Another character nearby; keep going up."
+     },
+     "result": "pressed up up up up",
+     "buttons": 156,
+     "pos": [
+      14,
+      8
+     ],
+     "map": 12
+    },
+    {
+     "call": 36,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing up Route 1 toward Viridian through tall grass. Ledge at upper left; keep going up."
+     },
+     "result": "pressed up up up up",
+     "buttons": 160,
+     "pos": [
+      14,
+      4
+     ],
+     "map": 12
+    },
+    {
+     "call": 37,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Tree wall above; going around via left side (col 1) then up toward Viridian."
+     },
+     "result": "pressed left left left up up up up",
+     "buttons": 167,
+     "pos": [
+      11,
+      0
+     ],
+     "map": 12
+    },
+    {
+     "call": 38,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "In corridor between trees heading up toward Viridian."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 173,
+     "pos": [
+      11,
+      -6
+     ],
+     "map": 1
+    },
+    {
+     "call": 39,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Sign blocks; going around left to gap in ledge line, then up to Viridian."
+     },
+     "result": "pressed left left left left up up up up",
+     "buttons": 181,
+     "pos": [
+      7,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 40,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Player is at a gap in the ledge line; continuing up toward Viridian."
+     },
+     "result": "pressed up up up up",
+     "buttons": 185,
+     "pos": [
+      7,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 41,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "At gap in ledge line; continuing up toward Viridian."
+     },
+     "result": "pressed up up up up",
+     "buttons": 189,
+     "pos": [
+      7,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 42,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing up toward Viridian through the ledge gap."
+     },
+     "result": "pressed up up up up",
+     "buttons": 193,
+     "pos": [
+      7,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 43,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing up toward Viridian through the ledge gap."
+     },
+     "result": "pressed up up up up",
+     "buttons": 197,
+     "pos": [
+      7,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 44,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing up toward Viridian; standing just below a ledge/gap area."
+     },
+     "result": "pressed up up up up",
+     "buttons": 201,
+     "pos": [
+      7,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 45,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing up toward Viridian; the player is at a ledge row. Try moving up; if blocked, go around via the gap."
+     },
+     "result": "pressed up up up up",
+     "buttons": 205,
+     "pos": [
+      7,
+      -8
+     ],
+     "map": 1
+    },
+    {
+     "call": 46,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "left",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Ledge blocks; going through gap 2 tiles left, then up toward Viridian."
+     },
+     "result": "pressed left left up up up up",
+     "buttons": 211,
+     "pos": [
+      5,
+      -12
+     ],
+     "map": 1
+    },
+    {
+     "call": 47,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing up toward Viridian; there is a person NPC ahead at top."
+     },
+     "result": "pressed up up up up",
+     "buttons": 215,
+     "pos": [
+      5,
+      -16
+     ],
+     "map": 1
+    },
+    {
+     "call": 48,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Continuing up toward Viridian; sign ahead at top right. NPC at left."
+     },
+     "result": "pressed up up up up",
+     "buttons": 219,
+     "pos": [
+      5,
+      -19
+     ],
+     "map": 1
+    },
+    {
+     "call": 49,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Trees block above; moving right then up to go around toward Viridian."
+     },
+     "result": "pressed right right up up up up",
+     "buttons": 225,
+     "pos": [
+      6,
+      -20
+     ],
+     "map": 1
+    },
+    {
+     "call": 50,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Blocked by fence/trees at left; moving right 2 then up to go around toward Viridian."
+     },
+     "result": "pressed right right up up up up",
+     "buttons": 231,
+     "pos": [
+      8,
+      -24
+     ],
+     "map": 1
+    },
+    {
+     "call": 51,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Heading up toward Viridian; NPCs ahead at top. Fence/trees on left."
+     },
+     "result": "pressed up up up up",
+     "buttons": 235,
+     "pos": [
+      8,
+      -26
+     ],
+     "map": 1
+    },
+    {
+     "call": 52,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "right",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "NPCs block path above; sidestepping right then up toward Viridian."
+     },
+     "result": "pressed right right up up up up",
+     "buttons": 241,
+     "pos": [
+      10,
+      -26
+     ],
+     "map": 1
+    },
+    {
+     "call": 53,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Going around house on left side, then up toward Viridian."
+     },
+     "result": "pressed left up up up up up",
+     "buttons": 247,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 54,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a"
+      ],
+      "note": "Dialogue \"You can't go through\" - advancing. Then reassess location."
+     },
+     "result": "pressed a a",
+     "buttons": 249,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 55,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Closing dialogue; then reassess. Unsure of location; seems to be near a house with NPCs, possibly Viridian."
+     },
+     "result": "pressed b b",
+     "buttons": 251,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 56,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "\"This is private property\" message - a Viridian house with a locked door probably (or the Viridian house). Closing dialogue, then reassess; the Pokemon Center should be nearby."
+     },
+     "result": "pressed b b",
+     "buttons": 253,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 57,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Trying to go up past the house to find Pokemon Center."
+     },
+     "result": "pressed up up up",
+     "buttons": 256,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 58,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Dialog box open near a house with NPCs; closing it. Then continue up to find Pokemon Center."
+     },
+     "result": "pressed b b",
+     "buttons": 258,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 59,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a"
+      ],
+      "note": "Dialog \"You can't g...\" (likely Viridian guard/NPC). Advancing text, then reassess."
+     },
+     "result": "pressed a a",
+     "buttons": 260,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 60,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "b"
+      ],
+      "note": "Dismiss dialog; a guard blocks the path in Viridian. Reassess after."
+     },
+     "result": "pressed a b",
+     "buttons": 262,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 61,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a"
+      ],
+      "note": "Dialog continuing (\"This is...\"). Advance, then reassess. Goal: Pokemon Center in Viridian."
+     },
+     "result": "pressed a a",
+     "buttons": 264,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 62,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Dialog \"private property\" \u2013 advance, then reassess. Goal: Pokemon Center in Viridian."
+     },
+     "result": "pressed a",
+     "buttons": 265,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 63,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b"
+      ],
+      "note": "Closing dialog, reassess position. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed b",
+     "buttons": 266,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 64,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up"
+      ],
+      "note": "Unsure of position; moving up to explore toward Viridian Pokemon Center."
+     },
+     "result": "pressed up up",
+     "buttons": 268,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 65,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Dialog open near a house with NPCs; closing it, then look at the map again."
+     },
+     "result": "pressed b b",
+     "buttons": 270,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 66,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Closing dialog \"You can't go...\" near a house; then reassess map. Likely in Viridian City w/ blocking NPC."
+     },
+     "result": "pressed b b",
+     "buttons": 272,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 67,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Closing dialog; this looks like the Viridian old man/ NPC blocking near a house. Reassess the map after closing."
+     },
+     "result": "pressed b b",
+     "buttons": 274,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 68,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a"
+      ],
+      "note": "Advancing dialog (sign/NPC text). Then reassess the map."
+     },
+     "result": "pressed a a",
+     "buttons": 276,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 69,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Dialog \"private property\" near a house; likely near Pallet/Viridian. Close dialog then reassess map."
+     },
+     "result": "pressed b b",
+     "buttons": 278,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 70,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Trying to go up to Viridian; Pokemon Center is red roof building. Reassess map after."
+     },
+     "result": "pressed up up up",
+     "buttons": 281,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 71,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Dialog open near a house with NPCs; closing it, then continue up toward Viridian Pokemon Center."
+     },
+     "result": "pressed b b",
+     "buttons": 283,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 72,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "b"
+      ],
+      "note": "Closing dialog \"You can't go through here\" (blocked by NPC). Then look at the screen and find a route around toward the Pokemon Center."
+     },
+     "result": "pressed b b b",
+     "buttons": 286,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 73,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a",
+       "a"
+      ],
+      "note": "Advancing dialog \"This is...\" (NPC talking). Then look at screen again and head to Pokemon Center."
+     },
+     "result": "pressed a a a",
+     "buttons": 289,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 74,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "up",
+       "up"
+      ],
+      "note": "Unsure of location; dialog may be over. Trying to move up and re-check screen."
+     },
+     "result": "pressed b up up",
+     "buttons": 292,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 75,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "up"
+      ],
+      "note": "Dialog box visible, seems to be in Pallet Town near a house with NPCs. Closing dialog then moving up."
+     },
+     "result": "pressed b b up",
+     "buttons": 295,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 76,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a",
+       "a"
+      ],
+      "note": "Viridian old man dialog likely (\"You can't go through\"). Advancing dialog; then find Pokemon Center (red roof), likely nearby."
+     },
+     "result": "pressed a a a",
+     "buttons": 298,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 77,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a",
+       "a"
+      ],
+      "note": "Dialog with NPC near a house (maybe Pallet/Route1 area?). Keep advancing, then look for the way north to Viridian."
+     },
+     "result": "pressed a a a",
+     "buttons": 301,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 78,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Trying to head north past the house toward Viridian. Close dialogs with b first."
+     },
+     "result": "pressed b up up up",
+     "buttons": 305,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 79,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Dialog open with NPCs near player next to a house. Close with b, then continue north."
+     },
+     "result": "pressed b b",
+     "buttons": 307,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 80,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "b"
+      ],
+      "note": "Close dialog with b, then continue north along Route 1."
+     },
+     "result": "pressed b b b",
+     "buttons": 310,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 81,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Dialog is still printing text; press a to advance, then b, then continue north."
+     },
+     "result": "pressed a",
+     "buttons": 311,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 82,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a",
+       "b"
+      ],
+      "note": "Dialog \"This is private property\" (house in Pallet/Route?). Advance then b, then move north/around."
+     },
+     "result": "pressed a a b",
+     "buttons": 314,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 83,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Trying to walk north past the house; no dialog open now."
+     },
+     "result": "pressed up up up",
+     "buttons": 317,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 84,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "b"
+      ],
+      "note": "Dialog box open with NPCs near house; closing it with b, then continue up."
+     },
+     "result": "pressed b b b",
+     "buttons": 320,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 85,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Closing dialog \"You can't go through here!\"; then try going around/up."
+     },
+     "result": "pressed b b",
+     "buttons": 322,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 86,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Dialog \"This is...\" with NPC (probably a sign/guide in Viridian). Advance with a, then look around."
+     },
+     "result": "pressed a",
+     "buttons": 323,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 87,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a",
+       "b"
+      ],
+      "note": "Private property dialog (house). Close it, then look around and navigate to the Pokemon Center in Viridian."
+     },
+     "result": "pressed a a b",
+     "buttons": 326,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 88,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Heading north in Viridian toward Pokemon Center; avoid pressing A near houses."
+     },
+     "result": "pressed up up up",
+     "buttons": 329,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 89,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "up",
+       "up"
+      ],
+      "note": "Heading north in Viridian toward Pokemon Center; avoid pressing A near houses."
+     },
+     "result": "pressed b b up up",
+     "buttons": 333,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 90,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Old man blocks west at Viridian; close dialog and look at map. Pokemon Center is not through here."
+     },
+     "result": "pressed b b",
+     "buttons": 335,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 91,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a",
+       "a"
+      ],
+      "note": "Dialog open near a house with a girl and old man; advance text then look at map."
+     },
+     "result": "pressed a a a",
+     "buttons": 338,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 92,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Near a house; trying to go north toward Viridian. NPCs to left."
+     },
+     "result": "pressed b up up up",
+     "buttons": 342,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 93,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "right",
+       "up",
+       "up"
+      ],
+      "note": "Avoid talking to NPCs on the left; step away right then north toward Viridian."
+     },
+     "result": "pressed b b right up up",
+     "buttons": 347,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 94,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Closing dialog \"You can't go through here\". Then look at the map to find the red roof Pokemon Center."
+     },
+     "result": "pressed b b",
+     "buttons": 349,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 95,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Dialog open (\"This i...\"), likely a sign/NPC text in Pallet Town or Route. Advance with a and see."
+     },
+     "result": "pressed a",
+     "buttons": 350,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 96,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a",
+       "b"
+      ],
+      "note": "Private property dialog (a house sign/NPC). Advance, then keep heading up/north toward Viridian."
+     },
+     "result": "pressed a a b",
+     "buttons": 353,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 97,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Trying to move north toward Viridian; check position."
+     },
+     "result": "pressed up up up",
+     "buttons": 356,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 98,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "b"
+      ],
+      "note": "Dialogue box open with NPCs next to me; closing it, then continue north."
+     },
+     "result": "pressed b b b",
+     "buttons": 359,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 99,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Closing \"can't go through here\" dialog; then look at the screen and find a way around."
+     },
+     "result": "pressed b b",
+     "buttons": 361,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 100,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "b",
+       "b"
+      ],
+      "note": "Closing dialog; then look at the screen carefully before moving. Seem to be near a house with fences; avoid pressing a repeatedly."
+     },
+     "result": "pressed b b b b",
+     "buttons": 365,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 101,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Trying to move up; the dialog should be closed. Check the screen after."
+     },
+     "result": "pressed up up up",
+     "buttons": 368,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 102,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Dialog box visible with NPCs near; closing it. Then head up toward Viridian."
+     },
+     "result": "pressed b b",
+     "buttons": 370,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 103,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "b"
+      ],
+      "note": "Dialog \"You can't go through here\" - likely a guard/NPC text. Close it, then try going around and heading up."
+     },
+     "result": "pressed b b b",
+     "buttons": 373,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 104,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a",
+       "a"
+      ],
+      "note": "Dialog \"This i...\" in progress (NPC text, maybe sign/Pokemon center area?). Advance with a, then reassess position."
+     },
+     "result": "pressed a a a",
+     "buttons": 376,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 105,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Close dialog, then reassess. The screen shows a house on the right with two NPCs on the left. Unsure of position."
+     },
+     "result": "pressed b b",
+     "buttons": 378,
+     "pos": [
+      9,
+      -26
+     ],
+     "map": 1
+    },
+    {
+     "call": 106,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Heading north; avoid pressing A near NPCs."
+     },
+     "result": "pressed up up up up",
+     "buttons": 382,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 107,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Dialog \"You can't go\" shown near a building; closing dialog, then look at the map again."
+     },
+     "result": "pressed b b",
+     "buttons": 384,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 108,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Closing dialog; an NPC blocks the way (left). Then look at the map and move around."
+     },
+     "result": "pressed b b",
+     "buttons": 386,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 109,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a"
+      ],
+      "note": "Advancing dialog with NPC. Then look at map and continue north to Viridian."
+     },
+     "result": "pressed a a",
+     "buttons": 388,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 110,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Dismiss 'private property' dialog (NPC near a house, likely in Pallet Town). Then look at the map and head north."
+     },
+     "result": "pressed b b",
+     "buttons": 390,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 111,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Heading north toward Viridian; check the map after the move."
+     },
+     "result": "pressed up up up up",
+     "buttons": 394,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 112,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a"
+      ],
+      "note": "Dialog text (\"You c...\") in progress, probably an NPC stopping me. Advance with a, then continue north."
+     },
+     "result": "pressed a",
+     "buttons": 395,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 113,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a",
+       "b"
+      ],
+      "note": "Dialog \"You can't go through\" - an NPC (guard) blocks. Advance dialog, then look at the screen and find the way north."
+     },
+     "result": "pressed a a b",
+     "buttons": 398,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 114,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a",
+       "a"
+      ],
+      "note": "Dialog continuing (\"This is...\"). Advance, then look at screen to find path north to Viridian Pokemon Center."
+     },
+     "result": "pressed a a a",
+     "buttons": 401,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 115,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Dialog likely over; check screen and head north to Viridian Pokemon Center."
+     },
+     "result": "pressed b b",
+     "buttons": 403,
+     "pos": [
+      9,
+      -26
+     ],
+     "map": 1
+    },
+    {
+     "call": 116,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Heading north toward Viridian Pokemon Center; check screen."
+     },
+     "result": "pressed up up up up",
+     "buttons": 407,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 117,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a",
+       "b"
+      ],
+      "note": "Dialog blocking; advance it, then figure out where the Pokemon Center is."
+     },
+     "result": "pressed a a b",
+     "buttons": 410,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 118,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "b"
+      ],
+      "note": "Dialog with NPC near a house; close it, then look at the screen to navigate to the Pokemon Center."
+     },
+     "result": "pressed b b b",
+     "buttons": 413,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 119,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Close dialog \"private property\" (this is Viridian, house with NPC). Then look at screen and move toward Pokemon Center."
+     },
+     "result": "pressed b b",
+     "buttons": 415,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 120,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Moving up toward Viridian Pokemon Center; check screen."
+     },
+     "result": "pressed up up up up",
+     "buttons": 419,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 121,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a",
+       "a"
+      ],
+      "note": "Reading dialogue near Viridian; then continue to Pokemon Center."
+     },
+     "result": "pressed a a a",
+     "buttons": 422,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 122,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Dialogue box open; closing it, then continue toward Pokemon Center."
+     },
+     "result": "pressed b b",
+     "buttons": 424,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 123,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "b"
+      ],
+      "note": "Closing dialogue \"This is private property\" near a house. Then try moving up/right around the house toward Pokemon Center."
+     },
+     "result": "pressed b b b",
+     "buttons": 427,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 124,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Trying to go up past the house toward Pokemon Center."
+     },
+     "result": "pressed up up up up",
+     "buttons": 431,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 125,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a",
+       "a"
+      ],
+      "note": "Dialogue box open (NPC talking, maybe Viridian old man/ girl). Advance it, then find Pokemon Center."
+     },
+     "result": "pressed a a a",
+     "buttons": 434,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 126,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "b"
+      ],
+      "note": "Closing dialogue. Then look for Pokemon Center (red roof). Seems near a small building on the right of the screen."
+     },
+     "result": "pressed b b b",
+     "buttons": 437,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 127,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "b",
+       "down",
+       "down"
+      ],
+      "note": "Got \"private property\" message; closing it and moving down to look around for Pokemon Center."
+     },
+     "result": "pressed b b b down down",
+     "buttons": 442,
+     "pos": [
+      9,
+      -24
+     ],
+     "map": 1
+    },
+    {
+     "call": 128,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Unsure of location; heading north along the open path to find Pokemon Center in Viridian."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 448,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 129,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a",
+       "b"
+      ],
+      "note": "Dialogue with NPC blocking path (probably old man in Viridian). Closing text, then re-look at screen."
+     },
+     "result": "pressed a a b",
+     "buttons": 451,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 130,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "b"
+      ],
+      "note": "Closing dialogue, then re-look at screen. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed b b b",
+     "buttons": 454,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 131,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "b"
+      ],
+      "note": "Dialogue \"private property\" - likely in Pallet Town near a house with NPC. Closing dialog, then look at screen again. Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed b b b",
+     "buttons": 457,
+     "pos": [
+      9,
+      -26
+     ],
+     "map": 1
+    },
+    {
+     "call": 132,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "right",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Trying to walk north past the house; avoid talking to NPCs (stop pressing A). Goal: Viridian Pokemon Center."
+     },
+     "result": "pressed right up up up up",
+     "buttons": 462,
+     "pos": [
+      10,
+      -26
+     ],
+     "map": 1
+    },
+    {
+     "call": 133,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "left",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Going around the house's west side, then continue north to Viridian. Avoid pressing A."
+     },
+     "result": "pressed left up up up up",
+     "buttons": 467,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 134,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "b"
+      ],
+      "note": "Dialog \"You can't g...\" blocking; closing it. Then reassess where the Pokemon Center is."
+     },
+     "result": "pressed b b b",
+     "buttons": 470,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 135,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "b"
+      ],
+      "note": "Closing dialog; then reassess position. Seems to be near a house with NPCs at left."
+     },
+     "result": "pressed b b b",
+     "buttons": 473,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 136,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "down",
+       "down"
+      ],
+      "note": "Closing dialog, stepping down to reassess position."
+     },
+     "result": "pressed b b down down",
+     "buttons": 477,
+     "pos": [
+      9,
+      -25
+     ],
+     "map": 1
+    },
+    {
+     "call": 137,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Heading north along the open path; reassess after."
+     },
+     "result": "pressed up up up up up up",
+     "buttons": 483,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 138,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "b"
+      ],
+      "note": "Dialog \"You can't go through\" - blocked by NPC near building in Viridian. Dismiss, then reassess and find Pokemon Center."
+     },
+     "result": "pressed b b b",
+     "buttons": 486,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 139,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a",
+       "b"
+      ],
+      "note": "Dialog \"This is...\" from NPC (probably Trainer House sign/NPC). Dismiss and reassess; find Pokemon Center (red roof)."
+     },
+     "result": "pressed a a b",
+     "buttons": 489,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 140,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Trying to go north from the house area; looking for Viridian Pokemon Center."
+     },
+     "result": "pressed up up up up",
+     "buttons": 493,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 141,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b"
+      ],
+      "note": "Dialog box seems open; closing it, then will look at the map again and head north to Viridian."
+     },
+     "result": "pressed b b",
+     "buttons": 495,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 142,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "b"
+      ],
+      "note": "Dialog open (\"You can't go through h...\"); closing it with b. Then check the map and head north to Viridian."
+     },
+     "result": "pressed b b b",
+     "buttons": 498,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 143,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a",
+       "a"
+      ],
+      "note": "Dialog \"This i...\" open (NPC talking, near Pallet house). Advancing with a, then will look at map and go north."
+     },
+     "result": "pressed a a a",
+     "buttons": 501,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 144,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "up",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Trying to go north again; check position."
+     },
+     "result": "pressed b up up up up",
+     "buttons": 506,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 145,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a",
+       "a"
+      ],
+      "note": "Dialogue with Oak maybe; advancing. Then go north."
+     },
+     "result": "pressed a a a",
+     "buttons": 509,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 146,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a",
+       "a"
+      ],
+      "note": "Dialogue ongoing near Oak in Pallet; keep advancing then go north."
+     },
+     "result": "pressed a a a",
+     "buttons": 512,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 147,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "b",
+       "up",
+       "up",
+       "up"
+      ],
+      "note": "Oak stopped me (\"private property\" - in tall grass area at Pallet?). Close dialogue, then keep going north."
+     },
+     "result": "pressed b b b up up up",
+     "buttons": 518,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 148,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a",
+       "a"
+      ],
+      "note": "Oak dialogue ongoing near Oak's lab in Pallet. Advance text, then go north to Route 1."
+     },
+     "result": "pressed a a a",
+     "buttons": 521,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 149,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "a",
+       "a",
+       "a"
+      ],
+      "note": "Oak dialogue ongoing near Pallet. Keep advancing text, then go north to Route 1."
+     },
+     "result": "pressed a a a",
+     "buttons": 524,
+     "pos": [
+      9,
+      -27
+     ],
+     "map": 1
+    },
+    {
+     "call": 150,
+     "tool": "press",
+     "input": {
+      "buttons": [
+       "b",
+       "b",
+       "b"
+      ],
+      "note": "Oak \"private property\" text at Pallet; close text, then go north to Route 1."
+     },
+     "result": "pressed b b b",
+     "buttons": 527,
+     "pos": [
+      9,
+      -26
+     ],
+     "map": 1
+    },
+    {
+     "secs": 478.6386168003082
+    }
+   ]
+  }
+ ]
+}

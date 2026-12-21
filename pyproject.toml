@@ -1,0 +1,30 @@
+[project]
+name = "gb-nav-jepa"
+version = "0.1.0"
+description = "Claude + JEPA world-model navigator for a Game Boy RPG (research lab)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "einops>=0.8.2",
+    "imageio>=2.38.2",
+    "numpy>=2.5.5",
+    "pillow>=13.0.0",
+    "pyboy>=2.9.0",
+    "scikit-learn>=1.9.1",
+    "torch>=2.7",
+    "tqdm>=4.70.1",
+    "transformers>=5.24.0",
+]
+
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
