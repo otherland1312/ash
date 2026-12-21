@@ -1,8 +1,10 @@
-# gb-nav-jepa
+# ash
 
 **Learned legs for an LLM agent.** A small JEPA world model and a topological memory, both
 learned from pixels, walk a Game Boy RPG character (Pokémon Red) to wherever Claude points. Claude
 keeps the language jobs (reading, choosing sub-goals, battles); the legs do the walking.
+
+The Python package is `gb_nav_jepa` (the project's working name).
 
 With these legs, the smallest Claude model (Haiku 5.5) gets from Viridian City through Viridian
 Forest to Pewter City in **5/5 episodes, with 8 decisions and $0.003 per episode**. That matches
@@ -216,11 +218,11 @@ runs/m4_*/              Claude run logs (JSON, no images)
 ## Citation
 
 ```bibtex
-@software{gb_nav_jepa_2026,
-  title  = {gb-nav-jepa: learned JEPA legs for an LLM agent in a Game Boy RPG},
+@software{ash_2026,
+  title  = {ash: learned JEPA legs for an LLM agent in a Game Boy RPG},
   author = {Moritz},
   year   = {2026},
-  url    = {https://github.com/otherland1312/gb-nav-jepa}
+  url    = {https://github.com/otherland1312/ash}
 }
 ```
 

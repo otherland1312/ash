@@ -32,7 +32,7 @@ dependencies = [
 api = ["anthropic"]
 
 [project.urls]
-Repository = "https://github.com/otherland1312/gb-nav-jepa"
+Repository = "https://github.com/otherland1312/ash"
 
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]
